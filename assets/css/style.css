@@ -283,17 +283,6 @@ section{padding:52px 0}
   padding-bottom:2px;
 }
 
-/* ---------- الجاليري ---------- */
-.gallery{columns:2;column-gap:14px}
-@media(min-width:760px){.gallery{columns:3}}
-figure{margin:0 0 14px;break-inside:avoid}
-figure img{width:100%;border-radius:12px;border:1px solid var(--line)}
-figcaption{
-  font-size:.85rem;
-  color:var(--navy-soft);
-  padding:8px 2px 0;
-}
-
 /* ---------- الصفحات الداخلية ---------- */
 .page-head{
   background:var(--navy);
@@ -304,21 +293,6 @@ figcaption{
 .page-head h1{font-size:clamp(1.7rem,5.6vw,2.7rem);margin:0 0 14px;max-width:24ch}
 .page-head p{color:var(--ink-soft);max-width:60ch;margin:0}
 
-.prose{max-width:66ch}
-.prose h2{font-size:clamp(1.3rem,4vw,1.7rem);margin:0 0 12px}
-.prose h3{font-size:1.08rem;margin:26px 0 8px}
-.prose p{color:var(--navy-soft)}
-.prose ul{margin:0 0 1em;padding-inline-start:1.2em;color:var(--navy-soft)}
-.prose li{margin-bottom:6px}
-
-.swatches{display:grid;gap:14px;grid-template-columns:1fr}
-@media(min-width:680px){.swatches{grid-template-columns:repeat(3,1fr)}}
-.swatch{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.swatch-color{height:74px}
-.swatch-body{padding:12px 14px}
-.swatch-body strong{display:block;font-family:'Noto Kufi Arabic',sans-serif;font-size:.95rem}
-.swatch-body span{font-size:.85rem;color:var(--navy-soft);direction:ltr;display:block}
-
 .note{
   background:#fff;
   border:1px solid var(--line);
@@ -327,20 +301,6 @@ figcaption{
   padding:18px 20px;
 }
 .note p{color:var(--navy-soft);font-size:.97rem}
-
-.download-card{
-  background:var(--navy);
-  color:var(--paper);
-  border-radius:var(--radius);
-  padding:26px;
-  display:flex;
-  flex-wrap:wrap;
-  gap:18px;
-  align-items:center;
-  justify-content:space-between;
-}
-.download-card h2{font-size:1.2rem;margin:0 0 6px}
-.download-card p{color:var(--ink-soft);font-size:.95rem;margin:0}
 
 /* ---------- التواصل ---------- */
 .contact-grid{display:grid;gap:16px}
