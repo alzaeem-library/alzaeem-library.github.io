@@ -104,6 +104,93 @@
     }
   }
 
+
+
+  // قائمة الموبايل
+  (function () {
+    var panel = document.getElementById('menu-panel');
+    var t = document.querySelector('.nav-toggle');
+    var mb = document.querySelector('.mobile-menu-btn');
+    if (!panel) return;
+    function setOpen(open) {
+      panel.hidden = !open;
+      if (t) t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (mb) mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    function toggle() { setOpen(panel.hidden); }
+    if (t) t.addEventListener('click', toggle);
+    if (mb) mb.addEventListener('click', toggle);
+    panel.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') setOpen(false);
+      else if (e.target === panel) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  })();
+
+  // صفحات المصادر: وظائف، خدمات حكومية، أدوات ذكاء اصطناعي
+  function srcCard(it, badge) {
+    var card = document.createElement('article');
+    card.className = 'src-card';
+    var h = document.createElement('h3');
+    var a = document.createElement('a');
+    a.href = it.url; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = it.name;
+    h.appendChild(a);
+    if (badge) {
+      var b = document.createElement('span');
+      b.className = 'src-badge ' + (badge === 'free' ? 'is-free' : badge === 'paid' ? 'is-paid' : 'is-mix');
+      b.textContent = badge === 'free' ? 'مجاني' : badge === 'paid' ? 'مدفوع' : 'فيه مجاني';
+      h.appendChild(b);
+    }
+    card.appendChild(h);
+    var p2 = document.createElement('p');
+    p2.textContent = it.line;
+    card.appendChild(p2);
+    return card;
+  }
+
+  function fillList(id, items, badgeKey) {
+    var box = document.getElementById(id);
+    if (!box) return;
+    items.forEach(function (it) { box.appendChild(srcCard(it, badgeKey ? it[badgeKey] : null)); });
+    var chk = document.getElementById(id + '-checked');
+    if (chk) chk.textContent = (window.JOBS || window.GOV || window.AI || {}).checked || '';
+  }
+
+  fillList('jobs-list', (window.JOBS || {}).sources || []);
+  fillList('gov-list', (window.GOV || {}).sources || []);
+  fillList('ai-list', (window.AI || {}).tools || [], 'price');
+
+  var courseBox = document.getElementById('courses-list');
+  if (courseBox) {
+    var lessons = (window.COURSES || {}).lessons || [];
+    if (!lessons.length) {
+      var n = document.createElement('div');
+      n.className = 'empty-note';
+      n.innerHTML = '<p><strong>الدروس لسه بتتكتب.</strong></p><p>أول ما تخلص أول دورة، هتنزل هنا بشرح مبسّط بالعربي، خطوة خطوة. لو عندك سؤال بخصوص حاجة معينة، ابعتلنا على واتساب وإحنا نجاوبك.</p>';
+      courseBox.appendChild(n);
+    } else {
+      lessons.forEach(function (l) {
+        var c = document.createElement('article');
+        c.className = 'src-card';
+        var h3 = document.createElement('h3');
+        h3.textContent = l.title;
+        c.appendChild(h3);
+        var p3 = document.createElement('p');
+        p3.textContent = l.line;
+        c.appendChild(p3);
+        if (l.time) {
+          var t = document.createElement('span');
+          t.className = 'src-badge is-mix';
+          t.textContent = l.status === 'live' ? l.time : 'قريبًا';
+          c.appendChild(t);
+        }
+        courseBox.appendChild(c);
+      });
+    }
+  }
+
   var all = window.POSTS || [];
   var published = all.filter(function (p) { return p.status !== 'ready'; });
   render(document.getElementById('posts-latest'), published.length ? published : all, 3);
