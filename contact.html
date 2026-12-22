@@ -46,10 +46,60 @@
 <section class="page-head">
   <div class="wrap">
     <p class="eyebrow">تواصل</p>
-    <h1>أسرع حاجة: كلّمنا على واتساب.</h1>
-    <p>ابعتلنا الورق أو الملف على واتساب، وقولنا محتاج إيه، وإحنا نرد عليك ونقولك السعر قبل ما نبدأ.</p>
+    <h1>كلّمنا على واتساب، أو اكتب طلبك هنا.</h1>
+    <p>ابعتلنا الورق أو الملف على واتساب، أو املأ الفورم اللي تحت. في الحالتين بنرد عليك ونقولك السعر قبل ما نبدأ.</p>
   </div>
 </section>
+
+<section id="order">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">طلب أونلاين</p>
+      <h2 class="section-title">اكتب طلبك، ونرد عليك على واتساب</h2>
+      <p class="section-sub">املأ الخانات اللي تحت ودوس الزرار. الزرار مش بيبعت حاجة لوحده: بيفتح واتساب وبيحط طلبك جوه رسالة جاهزة، وانت اللي بتدوس «إرسال».</p>
+    </div>
+    <form id="order-form" class="order" novalidate>
+      <div class="order-grid">
+        <div class="field">
+          <label for="o-name">الاسم</label>
+          <input id="o-name" name="name" type="text" autocomplete="name" required placeholder="اسمك زي ما تحب ننادي بيه">
+          <p class="err" id="err-name" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="o-phone">الموبايل</label>
+          <input id="o-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01112097886" dir="ltr">
+          <p class="err" id="err-phone" aria-live="polite"></p>
+        </div>
+        <div class="field field-full">
+          <label for="o-service">الخدمة</label>
+          <select id="o-service" name="service">
+            <option>كتابة وطباعة وتصوير المستندات</option>
+            <option>تجليد وتغليف</option>
+            <option>سيرة ذاتية</option>
+            <option>أدوات مدرسية</option>
+            <option>صيانة كمبيوتر</option>
+            <option>تقديم على الوظائف</option>
+            <option>خدمات مصر الرقمية</option>
+            <option>حاجة تانية</option>
+          </select>
+        </div>
+        <div class="field field-full">
+          <label for="o-details">تفاصيل الطلب</label>
+          <textarea id="o-details" name="details" placeholder="اكتب اللي محتاجه بالتفصيل: نوع الورق، عدد الصفحات، امتى محتاجه…"></textarea>
+          <p class="hint">مش لازم تكتب كل حاجة — لو محتاج تشرح أكتر، ابعت الملف نفسه على واتساب بعد كده.</p>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-gold" type="submit">ابعت الطلب على واتساب</button>
+        <p class="form-note">الزرار بيفتح واتساب على رقم المكتبة، ومكتوب جواه طلبك. مش بيتبعت لوحده — انت اللي بتدوس إرسال.</p>
+      </div>
+      <p id="order-status" class="order-status" aria-live="polite"></p>
+      <div id="order-link" class="order-link" hidden></div>
+      <noscript><p class="hint">الفورم ده محتاج جافاسكريبت. لو مش شغال، كلّمنا على واتساب <a href="https://wa.me/201112097886">01112097886</a>.</p></noscript>
+    </form>
+  </div>
+</section>
+
 
 <section>
   <div class="wrap">
@@ -131,5 +181,6 @@
   واتساب
 </a>
 
+<script src="assets/js/order.js"></script>
 </body>
 </html>
