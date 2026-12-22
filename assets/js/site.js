@@ -75,6 +75,35 @@
     }
   }
 
+
+  // شغلنا: بيرسم الصور من data/work.js، ولو مفيش صور بيسيب القسم مخفي
+  var workGrid = document.getElementById('work-grid');
+  if (workGrid) {
+    var items = window.WORK || [];
+    var empty = document.getElementById('work-empty');
+    if (!items.length) {
+      if (empty) empty.hidden = false;
+    } else {
+      if (empty) empty.hidden = true;
+      items.forEach(function (it) {
+        var fig = document.createElement('figure');
+        fig.className = 'work-item';
+        var img = document.createElement('img');
+        img.src = it.image;
+        img.alt = it.caption || 'صورة من شغل المكتبة';
+        img.loading = 'lazy';
+        img.width = 1200; img.height = 900;
+        fig.appendChild(img);
+        if (it.caption) {
+          var cap = document.createElement('figcaption');
+          cap.textContent = it.caption;
+          fig.appendChild(cap);
+        }
+        workGrid.appendChild(fig);
+      });
+    }
+  }
+
   var all = window.POSTS || [];
   var published = all.filter(function (p) { return p.status !== 'ready'; });
   render(document.getElementById('posts-latest'), published.length ? published : all, 3);
