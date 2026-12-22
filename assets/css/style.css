@@ -442,3 +442,39 @@ body{padding-bottom:0}
 .work-item figcaption{padding:12px 16px 16px;font-size:.93rem;color:var(--navy-soft)}
 .work-empty{background:#fff;border:1px dashed rgba(11,43,76,.3);border-radius:var(--radius);padding:22px}
 .work-empty p{margin:0;color:var(--navy-soft)}
+
+/* ---------- اختيار الخدمة + فورمات الطلب ---------- */
+.service-picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{
+  font-family:'Noto Kufi Arabic',sans-serif;
+  font-size:.88rem;
+  font-weight:600;
+  color:var(--navy);
+  background:#fff;
+  border:1px solid rgba(11,43,76,.25);
+  border-radius:999px;
+  padding:10px 15px;
+  min-height:42px;
+  cursor:pointer;
+}
+.chip:hover{border-color:var(--navy)}
+.chip[aria-pressed="true"]{background:var(--navy);color:var(--paper);border-color:var(--navy)}
+.order-form{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px;
+}
+.order-form[hidden]{display:none}
+.order-form .field input,.order-form .field select,.order-form .field textarea{background:var(--paper)}
+.order-form .field input.ltr{text-align:left}
+.card-link{
+  display:inline-block;
+  margin-top:14px;
+  font-family:'Noto Kufi Arabic',sans-serif;
+  font-size:.88rem;
+  font-weight:600;
+  color:var(--navy);
+  border-bottom:2px solid var(--gold);
+  padding-bottom:2px;
+}
