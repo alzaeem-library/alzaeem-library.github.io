@@ -80,9 +80,9 @@ a{color:inherit;text-decoration:none}
 .site-nav::-webkit-scrollbar{display:none}
 .site-nav a{
   flex:0 0 auto;
-  padding:7px 11px;
+  padding:8px 9px;
   border-radius:999px;
-  font-size:.9rem;
+  font-size:.85rem;
   color:var(--ink-soft);
   border:1px solid transparent;
   white-space:nowrap;
