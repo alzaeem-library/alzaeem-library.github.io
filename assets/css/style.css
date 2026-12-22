@@ -531,3 +531,11 @@ body{padding-bottom:0}
 
 /* على الموبايل الزرار العايم مش محتاج: شريط تحت فيه واتساب */
 @media (max-width:760px){.fab{display:none}}
+
+/* ===== كروت "كمان عندنا" في الرئيسية ===== */
+.hub-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:18px}
+.hub-card{display:block;background:#fff;border:1px solid rgba(11,43,76,.09);border-radius:16px;padding:18px;text-decoration:none;box-shadow:0 8px 20px rgba(11,43,76,.05);transition:transform .15s ease,box-shadow .15s ease}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(11,43,76,.1)}
+.hub-card h3{margin:0 0 6px;font-size:1.02rem;color:var(--navy)}
+.hub-card p{margin:0;color:var(--navy-soft);font-size:.93rem}
+.hub-card::after{content:"←";display:inline-block;margin-top:10px;color:#F5C242;font-weight:700}
