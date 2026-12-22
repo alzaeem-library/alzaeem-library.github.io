@@ -373,3 +373,72 @@ body{padding-bottom:0}
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ---------- فورم الطلب ---------- */
+.order{max-width:660px}
+.order-grid{display:grid;gap:16px}
+@media(min-width:640px){.order-grid{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field-full{grid-column:1/-1}
+.field label{font-family:'Noto Kufi Arabic',sans-serif;font-size:.92rem;font-weight:600}
+.field input,.field select,.field textarea{
+  font-family:'Noto Sans Arabic',sans-serif;
+  font-size:1rem;
+  color:var(--navy);
+  background:#fff;
+  border:1px solid rgba(11,43,76,.28);
+  border-radius:12px;
+  padding:12px 14px;
+  width:100%;
+  min-height:46px;
+}
+.field textarea{min-height:110px;resize:vertical;line-height:1.7}
+.field input::placeholder,.field textarea::placeholder{color:rgba(63,91,120,.65)}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--navy);
+  outline:3px solid rgba(245,194,66,.6);
+  outline-offset:0;
+}
+.field .hint,.form-note{font-size:.84rem;color:var(--navy-soft);margin:0}
+.field .err{font-size:.86rem;font-weight:600;color:var(--navy);margin:0}
+.field .err:not(:empty)::before{content:"! ";color:var(--navy)}
+.field input[aria-invalid="true"]{border-color:var(--navy);border-width:2px}
+.form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px}
+.form-actions .form-note{flex:1 1 240px;max-width:38ch}
+.order-status{font-size:.9rem;font-weight:600;color:var(--navy);margin:14px 0 0}
+.order-status:empty{display:none}
+.order-link{margin-top:10px}
+.order-link a{
+  font-family:'Noto Kufi Arabic',sans-serif;
+  font-weight:600;
+  color:var(--navy);
+  border-bottom:2px solid var(--gold);
+  padding-bottom:2px;
+}
+.order-link .hint{margin-top:6px}
+
+/* ---------- شريط الطلب في الرئيسية ---------- */
+.order-cta{
+  background:var(--navy);
+  color:var(--paper);
+  border-radius:var(--radius);
+  padding:28px 24px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.order-cta .eyebrow{color:var(--gold);margin-bottom:10px}
+.order-cta h2{font-size:clamp(1.25rem,3.6vw,1.6rem);margin:0 0 8px}
+.order-cta p{color:var(--ink-soft);margin:0;max-width:52ch}
+
+/* ---------- شغلنا ---------- */
+.work-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:680px){.work-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.work-grid{grid-template-columns:repeat(3,1fr)}}
+.work-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.work-item img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.work-item figcaption{padding:12px 16px 16px;font-size:.93rem;color:var(--navy-soft)}
+.work-empty{background:#fff;border:1px dashed rgba(11,43,76,.3);border-radius:var(--radius);padding:22px}
+.work-empty p{margin:0;color:var(--navy-soft)}
