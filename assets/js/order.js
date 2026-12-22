@@ -227,6 +227,30 @@
 
     var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
 
+    // نسخة تانية على الإيميل — بتروح في الخلفية، ولو وقعت مش بتأثر على واتساب
+    try {
+      var payload = {
+        access_key: '5cbc3641-f062-4a60-a28e-d1d7bd6ef621',
+        subject: 'طلب جديد من الموقع — ' + svc.label,
+        from_name: 'موقع مكتبة الزعيم',
+        botcheck: false
+      };
+      payload['الخدمة'] = svc.label;
+      payload['الاسم'] = name;
+      payload['الموبايل'] = phone;
+      payload['وقت الطلب'] = new Date().toLocaleString('ar-EG', { timeZone: 'Africa/Cairo', dateStyle: 'full', timeStyle: 'short' });
+      form._own.forEach(function (w) {
+        var v = String(w._input.value || '').trim();
+        if (v) payload[w._spec.label] = v;
+      });
+      payload['التفاصيل'] = lines.join('\n');
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+    } catch (e) {}
+
     var box = form._linkBox;
     box.innerHTML = '';
     var a = el('a', { href: url, target: '_blank', rel: 'noopener' }, 'افتح واتساب بالطلب');
