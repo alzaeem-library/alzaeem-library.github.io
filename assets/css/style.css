@@ -528,3 +528,6 @@ body{padding-bottom:0}
 .src-note{font-size:.86rem;color:var(--navy-soft);margin:18px 0 0}
 .empty-note{background:#fff;border:1px dashed rgba(11,43,76,.22);border-radius:16px;padding:22px}
 .empty-note p{margin:0 0 8px;color:var(--navy-soft)}
+
+/* على الموبايل الزرار العايم مش محتاج: شريط تحت فيه واتساب */
+@media (max-width:760px){.fab{display:none}}
