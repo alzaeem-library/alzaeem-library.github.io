@@ -107,7 +107,7 @@
 
 
   // قائمة الموبايل
-  (function () {
+  function bindMenu() {
     var panel = document.getElementById('menu-panel');
     var t = document.querySelector('.nav-toggle');
     var mb = document.querySelector('.mobile-menu-btn');
@@ -126,7 +126,9 @@
       else if (e.target === panel) setOpen(false);
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
-  })();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindMenu);
+  else bindMenu();
 
   // صفحات المصادر: وظائف، خدمات حكومية، أدوات ذكاء اصطناعي
   function srcCard(it, badge) {
