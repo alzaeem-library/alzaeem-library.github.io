@@ -243,7 +243,6 @@
         var v = String(w._input.value || '').trim();
         if (v) payload[w._spec.label] = v;
       });
-      payload['التفاصيل'] = lines.join('\n');
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
