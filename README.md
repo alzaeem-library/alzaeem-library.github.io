@@ -14,14 +14,12 @@
 | --- | --- |
 | `index.html` | الرئيسية |
 | `services.html` | الخدمات |
-| `project.html` | المشروع (مشروع التخرج + معرض الأعمال + تحميل الملف) |
 | `posts.html` | المنشورات |
 | `contact.html` | تواصل |
 | `data/posts.js` | **المنشورات** — ده الملف الوحيد اللي بيتعدّل كل يوم |
 | `assets/css/style.css` | التصميم كله |
 | `assets/css/fonts.css` | الخطوط |
 | `assets/img/` | اللوجو والصور |
-| `files/mashrou-alzaeem.pdf` | ملف المشروع كامل |
 
 ## إزاي تضيف منشور جديد
 
