@@ -102,6 +102,7 @@ a{color:inherit;text-decoration:none}
 
 @media(max-width:899px){
   body{padding-bottom:84px}
+  .nav-home{display:none}
 }
 
 /* ---------- الأزرار ---------- */
