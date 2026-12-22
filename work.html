@@ -30,15 +30,38 @@
       </a>
       <a class="btn btn-gold btn-sm header-cta" href="https://wa.me/201112097886">كلّمنا على واتساب</a>
     </div>
-    <nav class="site-nav" aria-label="القائمة الرئيسية">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      القائمة
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="القائمة الرئيسية">
       <a href="index.html" class="nav-home">الرئيسية</a>
       <a href="services.html">الخدمات</a>
       <a href="work.html" aria-current="page">شغلنا</a>
-
       <a href="videos.html">فيديوهات وإعلانات</a>
+      <a href="jobs.html">وظائف شاغرة</a>
+      <a href="gov.html">خدمات حكومية</a>
+      <a href="ai.html">أدوات ذكاء اصطناعي</a>
+      <a href="courses.html">دورات وشروحات</a>
       <a href="posts.html">المنشورات</a>
       <a href="contact.html">تواصل</a>
     </nav>
+  </div>
+  <div class="menu-panel" id="menu-panel" hidden>
+    <div class="wrap">
+      <p class="menu-panel-title">كل الصفحات</p>
+        <a href="index.html">الرئيسية</a>
+        <a href="services.html">الخدمات</a>
+        <a href="work.html" aria-current="page">شغلنا</a>
+        <a href="videos.html">فيديوهات وإعلانات</a>
+        <a href="jobs.html">وظائف شاغرة</a>
+        <a href="gov.html">خدمات حكومية</a>
+        <a href="ai.html">أدوات ذكاء اصطناعي</a>
+        <a href="courses.html">دورات وشروحات</a>
+        <a href="posts.html">المنشورات</a>
+        <a href="contact.html">تواصل</a>
+      <a href="https://wa.me/201112097886" class="btn btn-gold btn-sm" style="margin-top:12px">كلّمنا على واتساب</a>
+    </div>
   </div>
 </header>
 
@@ -107,5 +130,13 @@
 
 <script src="data/work.js"></script>
 <script src="assets/js/site.js"></script>
+
+<nav class="mobile-bar" aria-label="قائمة سريعة">
+  <a href="index.html">الرئيسية</a>
+  <a href="services.html">الخدمات</a>
+  <a href="work.html" class="is-current">شغلنا</a>
+  <a href="https://wa.me/201112097886" class="is-wa">واتساب</a>
+  <button type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="menu-panel">القائمة</button>
+</nav>
 </body>
 </html>
