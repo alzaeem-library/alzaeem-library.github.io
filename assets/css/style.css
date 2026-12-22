@@ -193,9 +193,9 @@ section{padding:52px 0}
   padding:22px 22px 24px;
 }
 
-.card-ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin:0 0 14px;background:linear-gradient(145deg,rgba(11,43,76,.09),rgba(245,194,66,.22));color:var(--navy);border:1px solid rgba(11,43,76,.08)}
-.card-ico svg{width:27px;height:27px}
-@media (max-width:520px){.card-ico{width:48px;height:48px;border-radius:14px}.card-ico svg{width:24px;height:24px}}
+.card-ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin:0 0 14px;background:#0B2B4C;color:#F5C242;box-shadow:0 6px 14px rgba(11,43,76,.18)}
+.card-ico svg{width:28px;height:28px;stroke-width:2}
+@media (max-width:520px){.card-ico{width:50px;height:50px;border-radius:14px}.card-ico svg{width:25px;height:25px}}
 .card h3{font-size:1.06rem;margin:0 0 8px}
 .card p{color:var(--navy-soft);font-size:.98rem;margin:0}
 
