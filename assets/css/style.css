@@ -482,3 +482,12 @@ body{padding-bottom:0}
   border-bottom:2px solid var(--gold);
   padding-bottom:2px;
 }
+
+.video-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.video-card{background:#fff;border:1px solid rgba(11,43,76,.09);border-radius:18px;padding:14px;box-shadow:0 10px 24px rgba(11,43,76,.06)}
+.video-frame{position:relative;border-radius:12px;overflow:hidden;background:#0B2B4C}
+.video-frame.portrait{aspect-ratio:9/16;max-width:360px;margin-inline:auto}
+.video-frame.square{aspect-ratio:1/1;max-width:420px;margin-inline:auto}
+.video-frame video{width:100%;height:100%;display:block;object-fit:cover}
+.video-card h3{font-size:1.02rem;margin:12px 0 6px}
+.video-card p{color:var(--navy-soft);font-size:.94rem;margin:0}
