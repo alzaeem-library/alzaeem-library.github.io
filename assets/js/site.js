@@ -57,6 +57,11 @@
     body.appendChild(t);
     if (post.title) body.appendChild(el('h2', null, post.title));
     if (post.text) body.appendChild(el('p', null, post.text));
+    if (post.link) {
+      var more = el('a', 'card-link', post.linkText || 'اعرف أكتر');
+      more.href = post.link;
+      body.appendChild(more);
+    }
     card.appendChild(body);
     return card;
   }
