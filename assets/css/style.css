@@ -539,3 +539,62 @@ body{padding-bottom:0}
 .hub-card h3{margin:0 0 6px;font-size:1.02rem;color:var(--navy)}
 .hub-card p{margin:0;color:var(--navy-soft);font-size:.93rem}
 .hub-card::after{content:"←";display:inline-block;margin-top:10px;color:#F5C242;font-weight:700}
+
+/* ---------- تأكيد الطلب (صفحة التواصل) ---------- */
+.order-confirm{
+  margin-top:16px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-inline-start:4px solid var(--gold);
+  border-radius:var(--radius);
+  padding:20px 20px 18px;
+}
+.order-confirm .eyebrow{color:var(--navy-soft);margin:0 0 8px}
+.order-confirm-id{
+  font-family:'Noto Kufi Arabic',sans-serif;
+  font-weight:700;
+  font-size:1.45rem;
+  letter-spacing:.08em;
+  margin:0 0 8px;
+  direction:ltr;
+  unicode-bidi:isolate;
+  text-align:right;
+  color:var(--navy);
+}
+.order-confirm-note{font-size:.94rem;color:var(--navy-soft);margin:0}
+.order-confirm-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 10px}
+.order-confirm .btn-ghost{border-color:rgba(11,43,76,.35);color:var(--navy)}
+.order-confirm .btn-ghost:hover{background:rgba(11,43,76,.06);border-color:var(--navy)}
+.order-confirm .hint{font-size:.84rem;color:var(--navy-soft);margin:0}
+
+/* ---------- صفحة تتبع الطلب ---------- */
+.track-box{max-width:600px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.track-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px}
+.track-form .field{flex:1 1 220px}
+.track-form input{
+  font-family:'Noto Sans Arabic',sans-serif;
+  font-size:1rem;
+  color:var(--navy);
+  background:#fff;
+  border:1px solid rgba(11,43,76,.28);
+  border-radius:12px;
+  padding:12px 14px;
+  width:100%;
+  min-height:46px;
+  direction:ltr;
+  text-align:left;
+  letter-spacing:.08em;
+}
+.track-form input:focus{border-color:var(--navy);outline:3px solid rgba(245,194,66,.6);outline-offset:0}
+.track-form .err{font-size:.86rem;font-weight:600;color:var(--navy);margin:0}
+.track-form .err:not(:empty)::before{content:"! ";color:var(--navy)}
+.track-result{margin-top:18px}
+.track-result:empty{display:none}
+.track-card{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:var(--radius);padding:20px}
+.track-id{font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:.08em;direction:ltr;unicode-bidi:isolate;text-align:right;margin:0 0 4px;color:var(--navy-soft)}
+.track-status{font-family:'Noto Kufi Arabic',sans-serif;font-size:1.2rem;font-weight:700;margin:0;color:var(--navy)}
+.track-steps{display:flex;gap:8px;list-style:none;margin:16px 0 0;padding:0}
+.track-steps li{flex:1;text-align:center;font-size:.82rem;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--navy-soft)}
+.track-steps li.is-done{background:rgba(245,194,66,.28);border-color:var(--gold-deep);color:var(--navy);font-weight:600}
+.track-steps li.is-now{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.track-msg{font-size:.94rem;color:var(--navy-soft);margin:12px 0 0}

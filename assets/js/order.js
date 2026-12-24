@@ -1,6 +1,9 @@
 /* فورمات الطلب — فورم لكل خدمة، وكلها بتطلع رسالة واتساب جاهزة، من غير سيرفر */
 (function () {
   var WA = '201112097886';
+  // لينك Google Apps Script web app (الطلبات + تتبع الطلب). لو فاضي، الطلب بيفتح واتساب بس.
+  var API = 'https://script.google.com/macros/s/AKfycbwYGvTsB_aEvdJGlrzGuPbtzOGgEAlq-suCVsMbHH3zHvzY79zAdhJMsK-_J0LeVLOx_A/exec';
+  var TRACK = 'track.html';
 
   var SERVICES = [
     {
@@ -66,6 +69,62 @@
       ]
     }
   ];
+
+  /* ---------- رقم الطلب + الحفظ في الشيت ---------- */
+  var cbN = 0;
+  function jsonp(params, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      if (!API) { reject(new Error('no_api')); return; }
+      var name = '__zmcb' + (++cbN) + '_' + Math.floor(Math.random() * 1e6);
+      var s = document.createElement('script');
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return; done = true; clean(); reject(new Error('timeout'));
+      }, timeoutMs || 8000);
+      function clean() {
+        try { delete window[name]; } catch (e) { window[name] = undefined; }
+        if (s.parentNode) s.parentNode.removeChild(s);
+        clearTimeout(timer);
+      }
+      window[name] = function (data) { if (done) return; done = true; clean(); resolve(data); };
+      s.onerror = function () { if (done) return; done = true; clean(); reject(new Error('network')); };
+      var q = [];
+      Object.keys(params || {}).forEach(function (k) {
+        q.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+      });
+      q.push('callback=' + name);
+      s.src = API + (API.indexOf('?') === -1 ? '?' : '&') + q.join('&');
+      document.head.appendChild(s);
+    });
+  }
+
+  var readyId = null;     // رقم محجوز وجاهز للاستخدام
+  var waiting = null;     // طلب حجز شغال
+  function reserve() {
+    if (readyId) return Promise.resolve(readyId);
+    if (waiting) return waiting;
+    waiting = jsonp({ action: 'next' }).then(function (d) {
+      waiting = null;
+      if (d && d.ok && d.id) { readyId = d.id; return d.id; }
+      throw new Error('bad');
+    }, function (e) { waiting = null; throw e; });
+    return waiting;
+  }
+  function warm() { reserve().catch(function () {}); }
+
+  function saveOrder(payload) {
+    if (!API) return false;
+    try {
+      fetch(API, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+      return true;
+    } catch (e) { return false; }
+  }
 
   var picker = document.getElementById('order-picker');
   var holder = document.getElementById('order-forms');
@@ -165,6 +224,8 @@
       e.preventDefault();
       onSubmit(svc, form);
     });
+    form.addEventListener('focusin', warm);
+    form.addEventListener('input', warm);
 
     return form;
   }
@@ -204,6 +265,7 @@
   function onSubmit(svc, form) {
     clearErrors(form);
     form._linkBox.hidden = true;
+    form._linkBox.innerHTML = '';
     form._status.textContent = '';
     var bad = validate(form);
     if (bad) {
@@ -214,51 +276,135 @@
 
     var phone = String(form._phone._input.value).trim();
     var name = String(form._name._input.value).trim();
-    var lines = ['طلب أونلاين — ' + svc.label, ''];
+    var lines = [];
     form._own.forEach(function (w) {
       var v = String(w._input.value || '').trim();
       if (v) lines.push(w._spec.label + ': ' + v);
     });
+
+    var payload = {
+      name: name,
+      phone: phone,
+      service: svc.label,
+      details: lines.join(' | '),
+      lines: lines
+    };
+
+    if (readyId) {
+      var id = readyId; readyId = null;
+      finish(svc, form, payload, id, null);
+      warm();                       // جهّز رقم للي بعده
+      return;
+    }
+
+    // مفيش رقم جاهز: نفتح النافذة في نفس لحظة الدوس عشان المتصفح ميمنعش البوب أب
+    var win = null;
+    try { win = window.open('about:blank', '_blank'); } catch (e) { win = null; }
+    var btn = form.querySelector('button[type=submit]');
+    if (btn) btn.disabled = true;
+    form._status.textContent = 'بنجهّز رقم الطلب…';
+    reserve().then(function (got) {
+      if (btn) btn.disabled = false;
+      finish(svc, form, payload, got, win);
+      warm();
+    }, function () {
+      if (btn) btn.disabled = false;
+      finish(svc, form, payload, null, win);
+    });
+  }
+
+  function finish(svc, form, payload, id, win) {
+    var lines = [];
+    if (id) lines.push('رقم الطلب: ' + id);
+    lines.push('طلب أونلاين — ' + svc.label);
     lines.push('');
-    lines.push('الاسم: ' + name);
-    lines.push('الموبايل: ' + phone);
+    payload.lines.forEach(function (l) { lines.push(l); });
+    lines.push('');
+    lines.push('الاسم: ' + payload.name);
+    lines.push('الموبايل: ' + payload.phone);
     lines.push('');
     lines.push('(الطلب ده جاي من موقع مكتبة الزعيم)');
 
     var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
 
-    // نسخة تانية على الإيميل — بتروح في الخلفية، ولو وقعت مش بتأثر على واتساب
+    // واتساب الأول — المسار الأساسي، مينفعش يتعطل
+    var opened = false;
+    if (win && !win.closed) {
+      try { win.location.href = url; opened = true; } catch (e) { opened = false; }
+    }
+    if (!opened) {
+      try { opened = !!window.open(url, '_blank'); } catch (e) { opened = false; }
+    }
+
+    // الحفظ في الشيت في الخلفية — لو وقع، واتساب مفتوح خلاص
+    var saved = false;
+    if (id) {
+      saved = saveOrder({
+        id: id,
+        name: payload.name,
+        phone: payload.phone,
+        service: payload.service,
+        details: payload.details
+      });
+    }
+
+    // نسخة على الإيميل (زي الأول) — في الخلفية برضه
     try {
-      var payload = {
+      var ep = {
         access_key: '5cbc3641-f062-4a60-a28e-d1d7bd6ef621',
-        subject: 'طلب جديد من الموقع — ' + svc.label,
+        subject: 'طلب جديد من الموقع — ' + svc.label + (id ? ' — ' + id : ''),
         from_name: 'موقع مكتبة الزعيم',
         botcheck: false
       };
-      payload['الخدمة'] = svc.label;
-      payload['الاسم'] = name;
-      payload['الموبايل'] = phone;
-      payload['وقت الطلب'] = new Date().toLocaleString('ar-EG', { timeZone: 'Africa/Cairo', dateStyle: 'full', timeStyle: 'short' });
-      form._own.forEach(function (w) {
-        var v = String(w._input.value || '').trim();
-        if (v) payload[w._spec.label] = v;
+      if (id) ep['رقم الطلب'] = id;
+      ep['الخدمة'] = svc.label;
+      ep['الاسم'] = payload.name;
+      ep['الموبايل'] = payload.phone;
+      ep['وقت الطلب'] = new Date().toLocaleString('ar-EG', { timeZone: 'Africa/Cairo', dateStyle: 'full', timeStyle: 'short' });
+      payload.lines.forEach(function (l) {
+        var i = l.indexOf(': ');
+        if (i > 0) ep[l.slice(0, i)] = l.slice(i + 2);
       });
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(ep)
       }).catch(function () {});
     } catch (e) {}
 
+    showConfirmation(form, { id: id, svc: svc, url: url, opened: opened, saved: saved });
+  }
+
+  function showConfirmation(form, info) {
     var box = form._linkBox;
     box.innerHTML = '';
-    var a = el('a', { href: url, target: '_blank', rel: 'noopener' }, 'افتح واتساب بالطلب');
-    var hint = el('p', { class: 'hint' }, 'لو واتساب ما فتحش لوحده، دوس على اللينك ده.');
-    box.appendChild(a);
-    box.appendChild(hint);
+
+    var card = el('div', { class: 'order-confirm' });
+    card.appendChild(el('p', { class: 'eyebrow' }, info.id ? 'تم تجهيز الطلب' : 'الطلب جاهز على واتساب'));
+
+    if (info.id) {
+      card.appendChild(el('p', { class: 'order-confirm-id' }, info.id));
+      card.appendChild(el('p', { class: 'order-confirm-note' }, 'احتفظ بالرقم ده. تقدر تتابع بيه حالة طلبك في أي وقت من صفحة «تتبع الطلب».'));
+    } else {
+      card.appendChild(el('p', { class: 'order-confirm-note' }, 'النت قطع معانا ورقم الطلب ما اتولدش. ابعت الطلب على واتساب وهنرد عليك برقم الطلب.'));
+    }
+
+    var acts = el('div', { class: 'order-confirm-actions' });
+    acts.appendChild(el('a', { class: 'btn btn-gold', href: info.url, target: '_blank', rel: 'noopener' }, 'افتح واتساب وابعت الطلب'));
+    if (info.id) {
+      acts.appendChild(el('a', { class: 'btn btn-ghost', href: TRACK + '?id=' + encodeURIComponent(info.id) }, 'تابع حالة الطلب'));
+    }
+    card.appendChild(acts);
+
+    var hint = 'دوس «إرسال» جوه واتساب وخلاص. لو واتساب ما فتحش لوحده، دوس الزرار اللي فوق.';
+    if (info.id && info.saved) hint += ' الطلب اتسجل عندنا بالرقم ' + info.id + '.';
+    card.appendChild(el('p', { class: 'hint' }, hint));
+
+    box.appendChild(card);
     box.hidden = false;
-    form._status.textContent = 'فتحنا واتساب ومعاه رسالة فيها طلبك — دوس «إرسال» جوه واتساب وخلاص.';
-    window.open(url, '_blank');
+    form._status.textContent = info.id
+      ? 'رقم طلبك ' + info.id + ' — دوس «إرسال» جوه واتساب.'
+      : 'افتح واتساب من الزرار وابعت الطلب.';
   }
 
   var forms = {};
