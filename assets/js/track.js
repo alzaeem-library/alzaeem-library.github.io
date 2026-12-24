@@ -53,7 +53,10 @@
   function normalize(v) {
     var s = String(v || '').toUpperCase();
     s = s.replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
-    return s.replace(/[\s\u200f\u200e-]/g, '');
+    s = s.replace(/[\s\u200f\u200e]/g, '');
+    var m = s.match(/^ZM-?(\d{4})-?(\d{1,6})$/);
+    if (m) s = 'ZM-' + m[1] + '-' + ('0000' + m[2]).slice(-4);
+    return s;
   }
 
   function showSteps(active) {
