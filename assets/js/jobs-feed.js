@@ -50,9 +50,27 @@
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
   function parseISO(s) {
-    var m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (!m) return null;
-    return new Date(+m[1], +m[2] - 1, +m[3]);
+    var str = String(s || '');
+    var m = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    var en = str.match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2})\s+(\d{4})/);
+    if (en) {
+      var mi = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(en[1]);
+      if (mi >= 0) return new Date(+en[3], mi, +en[2]);
+    }
+    var d = new Date(str);
+    if (!isNaN(d.getTime())) return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    return null;
+  }
+
+  var GOVS = ['القاهرة','الجيزة','الإسكندرية','الاسكندرية','القليوبية','الشرقية','الدقهلية','البحيرة','المنوفية','الغربية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','الاسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','الاقصر','أسوان','اسوان','البحر الأحمر','الوادي الجديد','مطروح','حلوان','العياط','6 أكتوبر','السادس من أكتوبر','العاشر من رمضان','مدينة نصر','العاصمة الإدارية'];
+
+  function guessGov(title) {
+    var t = String(title || '');
+    for (var i = 0; i < GOVS.length; i++) {
+      if (t.indexOf(GOVS[i]) >= 0) return GOVS[i];
+    }
+    return '';
   }
 
   function fmtDate(s) {
@@ -91,11 +109,13 @@
 
     var meta = el('div', { class: 'job-meta' });
     if (item.s) meta.appendChild(el('span', { class: 'job-tag is-src' }, item.s));
-    if (item.g) meta.appendChild(el('span', { class: 'job-tag' }, item.g));
-    if (item.d) meta.appendChild(el('span', { class: 'job-tag' }, 'نُشر ' + fmtDate(item.d)));
+    var gov = item.g || guessGov(item.t);
+    if (gov) meta.appendChild(el('span', { class: 'job-tag' }, gov));
+    var pub = fmtDate(item.d);
+    if (pub) meta.appendChild(el('span', { class: 'job-tag' }, 'نُشر ' + pub));
 
     var dl = item.e ? daysLeft(item.e) : null;
-    if (item.e) {
+    if (item.e && fmtDate(item.e)) {
       var cls = 'job-tag is-deadline';
       var label = 'آخر ميعاد ' + fmtDate(item.e);
       if (dl !== null && dl < 0) { cls += ' is-over'; label = 'آخر ميعاد كان ' + fmtDate(item.e); }
