@@ -67,6 +67,26 @@
         { id: 'details', label: 'التفاصيل', type: 'textarea', required: false, placeholder: 'أي تفاصيل تحب تقولها' },
         { id: 'docs', label: 'محتاج مستند معين؟', type: 'text', required: false, placeholder: 'مثال: صورة البطاقة (اختياري)' }
       ]
+    },
+    {
+      slug: 'tax', label: 'منظومة الضرائب والإقرار الضريبي',
+      fields: [
+        { id: 'kind', label: 'نوع الطلب', type: 'select', required: true, options: ['تسجيل على منظومة الضرائب', 'عمل إقرار ضريبي', 'متابعة إقرار قديم', 'مش متأكد — عايز أعرف'] },
+        { id: 'activity', label: 'النشاط أو المهنة', type: 'text', required: true, placeholder: 'مثال: محل أدوات مكتبية، محاسب حر' },
+        { id: 'account', label: 'عندك حساب على المنظومة؟', type: 'select', required: true, options: ['عندي حساب', 'مش عندي حساب', 'مش متأكد'] },
+        { id: 'period', label: 'الفترة الضريبية', type: 'text', required: false, placeholder: 'مثال: ٢٠٢٥ (لو معروف)' },
+        { id: 'notes', label: 'ملاحظات', type: 'textarea', required: false, placeholder: 'أي حاجة تحب تقولها (اختياري)' }
+      ]
+    },
+    {
+      slug: 'property', label: 'الضريبة العقارية والإعفاء السكني',
+      fields: [
+        { id: 'kind', label: 'نوع الطلب', type: 'select', required: true, options: ['إعفاء وحدة سكنية', 'متابعة ملف ضريبة عقارية', 'استعلام عن الموقف'] },
+        { id: 'unit', label: 'عنوان الوحدة', type: 'text', required: true, placeholder: 'مثال: العياط، شارع العبارة، عمارة ٥ — شقة ٣' },
+        { id: 'own', label: 'الوحدة ملكك؟', type: 'select', required: true, options: ['ملك', 'إيجار', 'تبعية أو ورث'] },
+        { id: 'file', label: 'عندك ملف ضريبة عقارية قبل كده؟', type: 'select', required: true, options: ['عندي ملف', 'مش عندي', 'مش متأكد'] },
+        { id: 'notes', label: 'ملاحظات', type: 'textarea', required: false, placeholder: 'أي حاجة تحب تقولها (اختياري)' }
+      ]
     }
   ];
 
