@@ -3,7 +3,7 @@
   'use strict';
 
   var WA = '201112097886';
-  var API = 'https://script.google.com/macros/s/AKfycbyko14fgr4_rlA0jXdHMnBplw1BPKhIjJctkrhCS5wd_UJuG4LjpOLFpvZlph6scrjT-A/exec';
+  var API = 'https://script.google.com/macros/s/AKfycbyOVSx_BkTVl7dnxAbF8JizWLmg9d5havZfnLuPY0VBpk642plY6qiVo3eVf9rsSfm8yQ/exec';
   var STORE = 'zm_app_orders_v1';
 
   var TYPES = [
