@@ -168,6 +168,30 @@ main{max-width:620px;margin:0 auto;padding:16px 14px 40px}
     return 'https://wa.me/' + digits(o.phone) + '?text=' + encodeURIComponent(txt);
   }
 
+  var TYPE_AR = { student: 'طالب', employee: 'موظف', housewife: 'ست بيت', parent: 'ولي أمر', senior: 'كبير سن', gov: 'صاحب خدمة حكومية', jobseeker: 'بيدور على شغل' };
+
+  function prettyWhen(v) {
+    var d = new Date(v);
+    if (!v || isNaN(d.getTime())) return String(v || '');
+    var dd = ('0' + d.getDate()).slice(-2);
+    var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+    var h = d.getHours();
+    var ap = h < 12 ? 'ص' : 'م';
+    h = h % 12; if (h === 0) h = 12;
+    return dd + '/' + mm + ' — ' + h + ':' + ('0' + d.getMinutes()).slice(-2) + ' ' + ap;
+  }
+
+  function cleanService(v) {
+    return String(v || '').replace(/^تطبيق\s*—\s*/, '');
+  }
+
+  function cleanDetails(v) {
+    return String(v || '')
+      .replace(/\s*\|\s*كود التطبيق:\s*\d{4}/g, '')
+      .replace(/\|\s*نوع الزبون:\s*(\w+)/g, function (m, k) { return ' · ' + (TYPE_AR[k] || k); })
+      .trim();
+  }
+
   function code4(id) {
     var m = String(id || '').match(/(\d{4})$/);
     return m ? m[1] : String(id || '');
@@ -199,10 +223,11 @@ main{max-width:620px;margin:0 auto;padding:16px 14px 40px}
       html += '<span class="badge ' + badgeClass(st) + '">' + esc(st) + '</span></div>';
       html += '<p class="who">' + esc(o.name || 'من غير اسم') + '</p>';
       html += '<p class="line"><b>الموبايل:</b> ' + esc(o.phone || '—') + '</p>';
-      html += '<p class="line"><b>الخدمة:</b> ' + esc(o.service || '—') + '</p>';
-      if (o.details) html += '<div class="details">' + esc(o.details) + '</div>';
+      html += '<p class="line"><b>الخدمة:</b> ' + esc(cleanService(o.service) || '—') + '</p>';
+      var det = cleanDetails(o.details);
+      if (det) html += '<div class="details">' + esc(det) + '</div>';
       if (o.notes) html += '<p class="line" style="margin-top:8px"><b>ملاحظات:</b> ' + esc(o.notes) + '</p>';
-      html += '<p class="when">' + esc(o.when || '') + '</p>';
+      html += '<p class="when">' + esc(prettyWhen(o.when)) + '</p>';
 
       html += '<div class="acts">';
       html += '<a class="call" href="tel:+' + esc(digits(o.phone)) + '">📞 اتصال</a>';
