@@ -403,7 +403,7 @@
     if (count) {
       var n = state.photos.length;
       count.hidden = n === 0;
-      count.textContent = n ? ('معاك ' + photosWord(n) + '، وهتترفع للمكتبة مع الطلب.') : '';
+      count.textContent = n ? ('معاك ' + photosWord(n) + '، هتبعتها للمكتبة في نفس المحادثة.') : '';
     }
     Array.prototype.forEach.call(box.querySelectorAll('[data-del]'), function (b) {
       b.addEventListener('click', function () { removePhoto(parseInt(b.getAttribute('data-del'), 10)); });
