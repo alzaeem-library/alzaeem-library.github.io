@@ -31,7 +31,7 @@
 
   var STEPS = ['بتتجهز', 'جاهزة تعالى خدها', 'خلصت', 'استلمتها'];
 
-  var state = { type: null, service: null, lastOrder: null };
+  var state = { type: null, service: null, lastOrder: null, photos: [] };
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -63,8 +63,14 @@
     lines.push('الموبايل: ' + o.phone);
     if (o.notes) lines.push('ملاحظات: ' + o.notes);
     if (o.zid) lines.push('رقم الطلب عندنا: ' + o.zid);
-    lines.push('');
-    lines.push('هبعت صورة الورقة / الفويس نوت في نفس المحادثة.');
+    if (o.photoUrls && o.photoUrls.length) {
+      lines.push('');
+      lines.push('صور الورق (' + o.photoUrls.length + '):');
+      o.photoUrls.forEach(function (u, i) { lines.push('صورة ' + (i + 1) + ': ' + u); });
+    } else if (o.photoCount) {
+      lines.push('');
+      lines.push('معايا ' + o.photoCount + ' ورقات هبعتهم هنا في المحادثة.');
+    }
     return lines.join('\n');
   }
 
@@ -204,7 +210,8 @@
       code: null, zid: null,
       name: name, phone: phone, notes: notes,
       serviceId: svc.id, serviceLabel: svc.label,
-      type: state.type || '', time: new Date().toISOString()
+      type: state.type || '', time: new Date().toISOString(),
+      photoCount: state.photos.length
     };
 
     jsonp({ action: 'next' }).then(function (d) {
@@ -242,8 +249,26 @@
     btn.textContent = 'ابعت الطلب على واتساب';
 
     go('done');
-    // فتح واتساب مباشرة بعد ما الطلب يتجهز
-    try { window.open(waLink(orderMessage(order)), '_blank'); } catch (err) {}
+
+    var photos = state.photos.slice();
+    var up = $('done-upload');
+    if (up) {
+      if (photos.length) { up.hidden = false; up.textContent = 'بترفع الصور… 0 من ' + photos.length; }
+      else { up.hidden = true; up.textContent = ''; }
+    }
+
+    function openWa() {
+      $('done-wa').href = waLink(orderMessage(order));
+      if (up && photos.length) {
+        up.textContent = (order.photoUrls && order.photoUrls.length)
+          ? ('الصور اترفعت للمكتبة (' + order.photoUrls.length + ' صورة) ومربوطة بالطلب.')
+          : 'رفع الصور مشي مش تمام. ابعت الصور في محادثة واتساب اللي فتحتلك.';
+      }
+      try { window.open(waLink(orderMessage(order)), '_blank'); } catch (err) {}
+    }
+
+    if (photos.length) uploadAll(order, photos).then(openWa, openWa);
+    else openWa();
   }
 
   /* ---------- التتبع ---------- */
@@ -302,6 +327,115 @@
     jsonp({ action: 'track', id: order.zid }).then(function (d) {
       if (d && d.ok) renderTrack(order, d.status, true);
     }, function () {});
+  }
+
+  /* ---------- صور الورق ---------- */
+  var MAX_PHOTOS = 6;
+
+  function compressImage(file, maxSide, quality) {
+    return new Promise(function (resolve) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          var scale = Math.min(1, maxSide / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          cv.getContext('2d').drawImage(img, 0, 0, cw, ch);
+          URL.revokeObjectURL(url);
+          var data = null;
+          try { data = cv.toDataURL('image/jpeg', quality); } catch (e) { data = null; }
+          resolve(data);
+        } catch (e) { resolve(null); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+      img.src = url;
+    });
+  }
+
+  function addPhotos(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    var skipped = 0;
+    files.forEach(function (f) {
+      if (!f || !/^image\//.test(f.type)) return;
+      if (state.photos.length >= MAX_PHOTOS) { skipped++; return; }
+      state.photos.push({ file: f, url: URL.createObjectURL(f), uploaded: null });
+    });
+    renderPhotos();
+    if (skipped) setErr('أقصى عدد صور ' + MAX_PHOTOS + ' في الطلب الواحد.');
+  }
+
+  function removePhoto(i) {
+    var p = state.photos[i];
+    if (p && p.url) URL.revokeObjectURL(p.url);
+    state.photos.splice(i, 1);
+    renderPhotos();
+  }
+
+  function clearPhotos() {
+    state.photos.forEach(function (p) { if (p.url) URL.revokeObjectURL(p.url); });
+    state.photos = [];
+    renderPhotos();
+  }
+
+  function renderPhotos() {
+    var box = $('photo-prev'), count = $('photo-count');
+    if (!box) return;
+    box.innerHTML = '';
+    state.photos.forEach(function (p, i) {
+      var d = document.createElement('div');
+      d.className = 'photo-thumb';
+      d.innerHTML = '<img alt="صورة ' + (i + 1) + '" src="' + p.url + '">' +
+        '<button type="button" class="photo-del" data-del="' + i + '" aria-label="امسح الصورة">✕</button>' +
+        (p.uploaded ? '<span class="up">اترفعت</span>' : '');
+      box.appendChild(d);
+    });
+    box.hidden = state.photos.length === 0;
+    if (count) {
+      count.hidden = state.photos.length === 0;
+      count.textContent = state.photos.length ? ('معاك ' + state.photos.length + ' صورة، وهتترفع للمكتبة مع الطلب.') : '';
+    }
+    Array.prototype.forEach.call(box.querySelectorAll('[data-del]'), function (b) {
+      b.addEventListener('click', function () { removePhoto(parseInt(b.getAttribute('data-del'), 10)); });
+    });
+  }
+
+  function uploadPhoto(code, p, n) {
+    return compressImage(p.file, 1400, 0.72).then(function (dataUrl) {
+      if (!dataUrl) return null;
+      var b64 = String(dataUrl).split(',')[1] || '';
+      if (!b64) return null;
+      return fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'photo', code: code, n: n, mime: 'image/jpeg', data: b64 })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        return (d && d.ok && d.url) ? d.url : null;
+      }).catch(function () { return null; });
+    }).catch(function () { return null; });
+  }
+
+  function uploadAll(order, photos) {
+    var i = 0;
+    function step() {
+      if (i >= photos.length) return Promise.resolve();
+      var p = photos[i], n = i + 1;
+      return uploadPhoto(order.code, p, n).then(function (url) {
+        if (url) {
+          p.uploaded = url;
+          order.photoUrls = order.photoUrls || [];
+          order.photoUrls.push(url);
+        }
+        i++;
+        renderPhotos();
+        var st = $('done-upload');
+        if (st) { st.hidden = false; st.textContent = 'بترفع الصور… ' + i + ' من ' + photos.length; }
+        return step();
+      });
+    }
+    return step();
   }
 
   /* ---------- الطلب بالصوت ---------- */
@@ -438,14 +572,15 @@
       a.addEventListener('click', function () { pickService(a.getAttribute('data-svc')); });
     });
 
-    $('f-photo').addEventListener('change', function () {
-      var f = this.files && this.files[0];
-      var box = $('photo-prev');
-      if (!f) { box.hidden = true; box.innerHTML = ''; return; }
-      var url = URL.createObjectURL(f);
-      box.innerHTML = '<img alt="الصورة اللي هتبعتها" src="' + url + '">';
-      box.hidden = false;
+    ['f-photo', 'f-photo-multi'].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('change', function () {
+        addPhotos(this.files);
+        try { this.value = ''; } catch (e) {}
+      });
     });
+    renderPhotos();
 
     window.addEventListener('hashchange', route);
     route();
