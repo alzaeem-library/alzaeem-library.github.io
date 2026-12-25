@@ -63,6 +63,7 @@
     lines.push('الموبايل: ' + o.phone);
     if (o.notes) lines.push('ملاحظات: ' + o.notes);
     if (o.zid) lines.push('رقم الطلب عندنا: ' + o.zid);
+    if (o.offline) lines.push('(الطلب اتبعت من الأبلكيشن وقت مشكلة في الاتصال، فمحتاج يتسجل عندكم)');
     if (o.photoUrls && o.photoUrls.length) {
       lines.push('');
       lines.push('صور الورق (' + o.photoUrls.length + '):');
@@ -223,6 +224,7 @@
       finishOrder(order);
     }, function () {
       order.code = String(Math.floor(1000 + Math.random() * 9000));
+      order.offline = true;
       finishOrder(order);
     });
   }
@@ -247,6 +249,17 @@
     var btn = $('submit-btn');
     btn.disabled = false;
     btn.textContent = 'ابعت الطلب على واتساب';
+
+    var warn = $('done-warn');
+    if (warn) {
+      if (order.offline) {
+        warn.textContent = 'مش قادرين نسجّل طلبك في المكتبة دلوقتي (النت أو الخدمة). الكود اللي فوق مش مسجل عندنا، فابعت الطلب على واتساب دلوقتي عشان يوصلنا وهنأكدلك عليه.';
+        warn.hidden = false;
+      } else {
+        warn.hidden = true;
+        warn.textContent = '';
+      }
+    }
 
     go('done');
 
