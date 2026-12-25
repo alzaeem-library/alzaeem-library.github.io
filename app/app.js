@@ -184,6 +184,7 @@
 
   function submitOrder(e) {
     if (e) e.preventDefault();
+    stopVoice();
     setErr('');
     var name = String($('f-name').value || '').trim();
     var phone = normPhone($('f-phone').value);
@@ -303,9 +304,128 @@
     }, function () {});
   }
 
+  /* ---------- الطلب بالصوت ---------- */
+  var voiceRec = null;
+
+  function voiceCtor() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
+
+  function stopVoice() {
+    if (!voiceRec) return;
+    try { voiceRec.stop(); } catch (e) {}
+  }
+
+  function initVoice() {
+    var mic = $('mic-btn');
+    if (!mic) return;
+    var label = $('mic-label');
+    var status = $('voice-status');
+    var notes = $('f-notes');
+    var fallback = $('voice-unsupported');
+    var listening = false, base = '', got = false, failed = false;
+
+    if (!voiceCtor()) {
+      mic.hidden = true;
+      if (fallback) fallback.hidden = false;
+      return;
+    }
+
+    function setStatus(html, kind) {
+      if (!status) return;
+      if (!html) { status.hidden = true; status.innerHTML = ''; status.className = 'voice-status'; return; }
+      status.hidden = false;
+      status.className = 'voice-status' + (kind ? ' ' + kind : '');
+      status.innerHTML = html;
+    }
+
+    function paint(on) {
+      listening = on;
+      mic.classList.toggle('listening', on);
+      mic.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (label) label.textContent = on ? 'بطّل التسجيل' : 'اتكلم واطلب';
+      var ico = mic.querySelector('.mic-ico');
+      if (ico) ico.textContent = on ? '⏹️' : '🎙️';
+    }
+
+    mic.addEventListener('click', function () {
+      if (listening) { stopVoice(); return; }
+
+      var Ctor = voiceCtor();
+      if (!Ctor) { mic.hidden = true; if (fallback) fallback.hidden = false; return; }
+
+      base = String(notes.value || '').trim();
+      got = false;
+      failed = false;
+
+      var rec;
+      try { rec = new Ctor(); } catch (e) {
+        setStatus('مش قادر أشغّل المايك على المتصفح ده. اكتب طلبك أو ابعت فويس نوت على واتساب.', 'bad');
+        return;
+      }
+      rec.lang = 'ar-EG';
+      rec.continuous = false;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      voiceRec = rec;
+
+      rec.onstart = function () {
+        paint(true);
+        setStatus('<span class="dot"></span> بسمعك… اتكلم براحتك', 'live');
+      };
+
+      rec.onresult = function (ev) {
+        var fin = '', mid = '';
+        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          var r = ev.results[i];
+          if (r.isFinal) fin += r[0].transcript; else mid += r[0].transcript;
+        }
+        if (fin) got = true;
+        var text = ((base ? base + ' ' : '') + fin + mid).replace(/\s+/g, ' ').trim();
+        if (notes) notes.value = text;
+        setStatus('<span class="dot"></span> بسمعك… ' + (mid ? '«' + mid.trim() + '»' : 'اتكلم'), 'live');
+      };
+
+      rec.onerror = function (ev) {
+        failed = true;
+        var code = ev && ev.error;
+        if (code === 'not-allowed' || code === 'service-not-allowed') {
+          setStatus('المتصفح رافض يستخدم المايك. اسمح للمتصفح بالمايك من الإعدادات، أو اكتب طلبك أو ابعت فويس نوت على واتساب.', 'bad');
+        } else if (code === 'no-speech') {
+          setStatus('مسمعتش حاجة. دوس على المايك تاني واتكلم أقرب.', 'bad');
+        } else if (code === 'network') {
+          setStatus('المايك محتاج نت شغال. لو النت ضعيف اكتب طلبك أو ابعت فويس نوت على واتساب.', 'bad');
+        } else if (code === 'audio-capture') {
+          setStatus('مش لاقي مايك في الجهاز. اكتب طلبك أو ابعت فويس نوت على واتساب.', 'bad');
+        } else if (code === 'aborted') {
+          setStatus('');
+        } else {
+          setStatus('حصلت مشكلة في التسجيل. جرب تاني أو اكتب طلبك.', 'bad');
+        }
+      };
+
+      rec.onend = function () {
+        voiceRec = null;
+        paint(false);
+        if (failed) return;
+        if (got) setStatus('تمام، ده اللي سمعته. عدّل عليه أو امسحه لو محتاج.', 'ok');
+        else setStatus('مسمعتش حاجة. دوس على المايك تاني واتكلم.', 'bad');
+      };
+
+      try {
+        rec.start();
+        paint(true);
+        setStatus('<span class="dot"></span> بفتح المايك…', 'live');
+      } catch (e) {
+        voiceRec = null;
+        paint(false);
+        setStatus('المايك مش شغال دلوقتي. جرب تاني أو اكتب طلبك.', 'bad');
+      }
+    });
+  }
+
   /* ---------- ربط ---------- */
   function boot() {
     renderTypes();
+    initVoice();
 
     $('order-form').addEventListener('submit', submitOrder);
     $('track-btn').addEventListener('click', trackOrder);
@@ -340,6 +460,7 @@
   function route() {
     var id = (location.hash || '#home').replace('#', '');
     if (SCREENS.indexOf(id) < 0) id = 'home';
+    if (id !== 'order') stopVoice();
     show(id);
   }
 
