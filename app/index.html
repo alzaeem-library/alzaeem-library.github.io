@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="مكتبة الزعيم">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="app.css?v=6">
+<link rel="stylesheet" href="app.css?v=7">
 </head>
 <body>
 
@@ -94,16 +94,22 @@
         <input id="f-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx">
       </label>
 
-      <div class="attach">
-        <label class="btn btn-soft attach-btn">
-          صوّر الورقة
+      <div class="photo-box">
+        <label class="btn btn-soft photo-add">
+          <span aria-hidden="true">📷</span> صوّر الورق اللي عايزه
           <input id="f-photo" type="file" accept="image/*" capture="environment" hidden>
         </label>
-        <a class="btn btn-soft attach-btn" id="voice-btn" href="https://wa.me/201112097886" target="_blank" rel="noopener">احكي بصوتك</a>
+        <label class="btn btn-ghost photo-add">
+          <span aria-hidden="true">🖼️</span> زوّد صور من الموبايل
+          <input id="f-photo-multi" type="file" accept="image/*" multiple hidden>
+        </label>
+        <div id="photo-prev" class="photo-grid" hidden></div>
+        <p class="hint" id="photo-count" hidden></p>
       </div>
-      <div id="photo-prev" class="photo-prev" hidden></div>
 
-      <p class="hint">الصورة والفويس نوت بيتبعتوا في نفس محادثة واتساب اللي هتفتحلك، عشان يبقوا مع الطلب.</p>
+      <a class="btn btn-soft" id="voice-btn" href="https://wa.me/201112097886" target="_blank" rel="noopener">احكي بصوتك — ابعت فويس نوت</a>
+
+      <p class="hint">الصور بتترفع للمكتبة مع الطلب. لو حصلت مشكلة في الرفع، ابعتهم في نفس محادثة واتساب اللي هتفتحلك.</p>
 
       <p class="err" id="form-err" role="alert"></p>
       <button class="btn btn-gold btn-xl" type="submit" id="submit-btn">ابعت الطلب على واتساب</button>
@@ -115,6 +121,7 @@
       <p class="eyebrow">طلبك جاهز</p>
       <p class="code-label">كود طلبك</p>
       <p class="code" id="done-code">----</p>
+      <p class="hint" id="done-upload" hidden></p>
       <p class="sub">احتفظ بالكود ده. بيه تتابع طلبك، وبيه تعرفنا عليه على واتساب.</p>
     </div>
     <a class="btn btn-gold btn-xl" id="done-wa" href="#" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
@@ -156,6 +163,6 @@
   <a href="#home"><span>البداية</span></a>
 </nav>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
