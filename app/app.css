@@ -126,4 +126,4 @@ body.big .btn{font-size:1.25rem}
 .app-footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px 8px 8px;border-top:1px solid var(--line);margin-top:10px}
 .app-footer a{color:var(--muted);font-size:.86rem;text-decoration:none;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--line)}
 
-.home-logo{display:block;width:min(240px,66%);height:auto;margin:2px auto 14px}
+.home-logo{display:block;width:min(104px,28%);height:auto;margin:2px auto 14px}
