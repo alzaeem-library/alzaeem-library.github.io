@@ -76,6 +76,19 @@ body.big .btn{font-size:1.25rem}
 .field input:focus,.field textarea:focus{outline:3px solid rgba(245,194,66,.5);border-color:var(--gold)}
 .field textarea{resize:vertical}
 
+/* الطلب بالصوت */
+.voice-box{margin:0 0 12px}
+.mic-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:78px;font-size:1.16rem}
+.mic-btn .mic-ico{font-size:1.55rem;line-height:1}
+.mic-btn.listening{background:var(--navy);color:#fff;animation:micpulse 1.4s ease-in-out infinite}
+@keyframes micpulse{0%,100%{box-shadow:0 0 0 4px rgba(245,194,66,.42)}50%{box-shadow:0 0 0 14px rgba(245,194,66,.10)}}
+.voice-status{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--navy);font-weight:700;font-size:.98rem;margin:10px 2px 0;line-height:1.5}
+.voice-status .dot{width:11px;height:11px;border-radius:50%;background:#c62828;flex:0 0 11px;animation:dotblink 1s steps(2,start) infinite}
+@keyframes dotblink{50%{opacity:.15}}
+.voice-status.bad{color:#b3261e;font-weight:600}
+.voice-status.ok{color:#0a7d3c}
+@media (prefers-reduced-motion: reduce){.mic-btn.listening,.voice-status .dot{animation:none}}
+
 .attach{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
 .attach-btn{margin:0;min-height:58px;font-size:.98rem}
 .photo-prev{margin:0 0 12px}
