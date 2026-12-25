@@ -59,6 +59,7 @@ main{max-width:620px;margin:0 auto;padding:16px 14px 40px}
 .badge.wip{background:#fff5d6;color:#7a5a00}
 .badge.ready{background:#e3f6e9;color:#1f7a4d}
 .badge.done{background:#eceff2;color:#5a6b7d}
+.badge.late{background:#ffe6e0;color:#b3261e;margin-inline-start:6px}
 .card .who{font-family:'Kufi',sans-serif;font-weight:700;font-size:1.05rem;margin:8px 0 2px}
 .card .line{color:var(--muted);font-size:.95rem;margin:2px 0}
 .card .line b{color:var(--ink);font-weight:600}
@@ -216,7 +217,22 @@ main{max-width:620px;margin:0 auto;padding:16px 14px 40px}
     return String(v || '')
       .replace(/\s*\|\s*كود التطبيق:\s*\d{4}/g, '')
       .replace(/\|\s*نوع الزبون:\s*(\w+)/g, function (m, k) { return ' · ' + (TYPE_AR[k] || k); })
+      .replace(/\|\s*أُرسل:\s*[^|]+/g, '')
+      .replace(/\|\s*صور:\s*\d+/g, '')
       .trim();
+  }
+
+  function sentAtOf(v) {
+    var m = String(v || '').match(/أُرسل:\s*([0-9T:\-\.Z]+)/);
+    return m ? m[1] : '';
+  }
+
+  function isLate(o) {
+    var s = sentAtOf(o.details);
+    if (!s) return false;
+    var a = new Date(s), b = new Date(o.when);
+    if (isNaN(a.getTime()) || isNaN(b.getTime())) return false;
+    return (b.getTime() - a.getTime()) > 10 * 60 * 1000;
   }
 
   function code4(id) {
@@ -247,14 +263,17 @@ main{max-width:620px;margin:0 auto;padding:16px 14px 40px}
       var st = String(o.status || 'جديد');
       html += '<article class="card">';
       html += '<div class="card-head"><span class="code">' + esc(code4(o.id)) + '</span>';
-      html += '<span class="badge ' + badgeClass(st) + '">' + esc(st) + '</span></div>';
+      html += '<span class="badge ' + badgeClass(st) + '">' + esc(st) + '</span>';
+      if (isLate(o)) html += '<span class="badge late">وصل متأخر</span>';
+      html += '</div>';
       html += '<p class="who">' + esc(o.name || 'من غير اسم') + '</p>';
       html += '<p class="line"><b>الموبايل:</b> ' + esc(o.phone || '—') + '</p>';
       html += '<p class="line"><b>الخدمة:</b> ' + esc(cleanService(o.service) || '—') + '</p>';
       var det = cleanDetails(o.details);
       if (det) html += '<div class="details">' + esc(det) + '</div>';
       if (o.notes) html += '<p class="line" style="margin-top:8px"><b>ملاحظات:</b> ' + esc(o.notes) + '</p>';
-      html += '<p class="when">' + esc(prettyWhen(o.when)) + '</p>';
+      var sentAt = sentAtOf(o.details);
+      html += '<p class="when">' + (sentAt ? ('اتبعت ' + esc(prettyWhen(sentAt)) + ' — وصلت ') : '') + esc(prettyWhen(o.when)) + '</p>';
 
       html += '<div class="acts">';
       html += '<a class="call" href="tel:+' + esc(digits(o.phone)) + '">📞 اتصال</a>';
