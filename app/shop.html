@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لوحة المكتبة — مكتبة الزعيم</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B2B4C">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<style>
+@font-face{font-family:'Kufi';src:url('../assets/fonts/noto-kufi-arabic-arabic.woff2') format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:'SansAr';src:url('../assets/fonts/noto-sans-arabic-arabic.woff2') format('woff2');font-weight:400 700;font-display:swap}
+:root{--navy:#0B2B4C;--gold:#F5C242;--paper:#F6F1E7;--ink:#0B2B4C;--muted:#5a6b7d;--line:rgba(11,43,76,.14)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+[hidden]{display:none !important}
+body{font-family:'SansAr',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
+
+header.top{background:var(--navy);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(11,43,76,.2)}
+.top-row{display:flex;align-items:center;gap:10px}
+.top-row img{width:38px;height:38px;display:block}
+.top-row h1{font-family:'Kufi',sans-serif;font-size:1.05rem;margin:0;font-weight:700}
+.top-row .sub{display:block;font-size:.72rem;opacity:.75;font-weight:400}
+.top-actions{margin-inline-start:auto;display:flex;gap:8px}
+.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;font-family:'Kufi',sans-serif;font-size:.85rem;font-weight:700;padding:9px 12px;border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.icon-btn:active{background:rgba(255,255,255,.26)}
+.counter{display:flex;align-items:center;gap:10px;margin-top:10px;background:var(--gold);color:var(--navy);border-radius:14px;padding:10px 14px;font-family:'Kufi',sans-serif;font-weight:800;font-size:1rem}
+.counter b{font-size:1.5rem;line-height:1}
+.counter .muted2{margin-inline-start:auto;font-size:.8rem;font-weight:600;opacity:.8}
+
+main{max-width:620px;margin:0 auto;padding:16px 14px 40px}
+
+.gate{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 18px;margin-top:12px;text-align:center}
+.gate h2{font-family:'Kufi',sans-serif;margin:0 0 6px;font-size:1.2rem}
+.gate p{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.gate input{width:100%;padding:16px;border-radius:14px;border:1.5px solid var(--line);font-family:inherit;font-size:1.4rem;text-align:center;letter-spacing:.3em;direction:ltr}
+.gate input:focus{outline:3px solid rgba(245,194,66,.5);border-color:var(--gold)}
+.gate button{width:100%;margin-top:12px;padding:16px;border:0;border-radius:14px;background:var(--gold);color:var(--navy);font-family:'Kufi',sans-serif;font-weight:800;font-size:1.1rem;cursor:pointer}
+
+.err{color:#b3261e;font-weight:700;font-size:.92rem;margin:10px 0 0}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 12px;box-shadow:0 2px 8px rgba(11,43,76,.05)}
+.card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.code{font-family:'Kufi',sans-serif;font-size:1.5rem;font-weight:800;color:var(--navy);letter-spacing:.06em;direction:ltr}
+.badge{margin-inline-start:auto;font-family:'Kufi',sans-serif;font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:999px;background:#eef2f6;color:var(--muted)}
+.badge.new{background:#e8f0ff;color:#1b4fa8}
+.badge.wip{background:#fff5d6;color:#7a5a00}
+.badge.ready{background:#e3f6e9;color:#1f7a4d}
+.badge.done{background:#eceff2;color:#5a6b7d}
+.card .who{font-family:'Kufi',sans-serif;font-weight:700;font-size:1.05rem;margin:8px 0 2px}
+.card .line{color:var(--muted);font-size:.95rem;margin:2px 0}
+.card .line b{color:var(--ink);font-weight:600}
+.card .details{background:var(--paper);border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:.95rem}
+.card .when{color:var(--muted);font-size:.82rem;margin-top:8px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.acts button,.acts a{min-height:52px;border-radius:13px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-family:'Kufi',sans-serif;font-weight:700;font-size:.95rem;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;cursor:pointer}
+.acts button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.acts .gold{background:var(--gold);border-color:var(--gold)}
+.acts .wa{background:#25d366;border-color:#25d366;color:#fff}
+.acts .call{background:#eef2f6}
+.status-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.status-row button{min-height:56px;border-radius:13px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-family:'Kufi',sans-serif;font-weight:700;font-size:1rem;cursor:pointer}
+.status-row button:active{transform:scale(.99)}
+.status-row button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.status-row button.delivered{background:var(--gold);border-color:var(--gold);grid-column:1/-1}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:26px 18px;text-align:center;color:var(--muted)}
+.toast{position:fixed;inset-inline:16px;bottom:18px;background:var(--navy);color:#fff;border-radius:14px;padding:13px 16px;font-weight:700;font-size:.95rem;text-align:center;box-shadow:0 8px 24px rgba(11,43,76,.3);z-index:50}
+.toast.bad{background:#b3261e}
+.foot{text-align:center;color:var(--muted);font-size:.82rem;margin-top:18px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <img src="icons/logo-mark.png" alt="">
+    <h1>لوحة المكتبة<span class="sub">مكتبة الزعيم — طلبات الأبلكيشن</span></h1>
+    <div class="top-actions">
+      <button class="icon-btn" id="refresh" type="button">تحديث</button>
+      <button class="icon-btn" id="logout" type="button" hidden>خروج</button>
+    </div>
+  </div>
+  <div class="counter" id="counter" hidden><b id="active-count">0</b> طلب مستني <span class="muted2" id="total-line"></span></div>
+</header>
+
+<main>
+  <section class="gate" id="gate">
+    <h2>ادخل كود المكتبة</h2>
+    <p>الكود السري بتاع المكتبة، مرة واحدة على كل موبايل.</p>
+    <input id="key" type="tel" inputmode="numeric" maxlength="6" placeholder="------" autocomplete="off">
+    <button id="enter" type="button">دخول</button>
+    <p class="err" id="gate-err" hidden></p>
+  </section>
+
+  <section id="list" hidden></section>
+  <p class="foot" id="foot" hidden>بيتحدّث لوحده كل دقيقة.</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://script.google.com/macros/s/AKfycbwYGvTsB_aEvdJGlrzGuPbtzOGgEAlq-suCVsMbHH3zHvzY79zAdhJMsK-_J0LeVLOx_A/exec';
+  var STORE = 'zm_shop_key_v1';
+  var STATUSES = [
+    { s: 'بتتجهز', cls: 'wip' },
+    { s: 'جاهزة', cls: 'ready' },
+    { s: 'خلصت', cls: 'done' },
+    { s: 'اتسلمت', cls: 'done' }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  var cbN = 0;
+  function jsonp(params, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var name = '__zmShop' + (++cbN) + '_' + Math.floor(Math.random() * 1e6);
+      var s = document.createElement('script');
+      var done = false;
+      var timer = setTimeout(function () { if (done) return; done = true; clean(); reject(new Error('timeout')); }, timeoutMs || 9000);
+      function clean() {
+        try { delete window[name]; } catch (e) { window[name] = undefined; }
+        if (s.parentNode) s.parentNode.removeChild(s);
+        clearTimeout(timer);
+      }
+      window[name] = function (data) { if (done) return; done = true; clean(); resolve(data); };
+      s.onerror = function () { if (done) return; done = true; clean(); reject(new Error('network')); };
+      var q = [];
+      Object.keys(params).forEach(function (k) { q.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k])); });
+      q.push('callback=' + name);
+      s.src = API + (API.indexOf('?') === -1 ? '?' : '&') + q.join('&');
+      document.head.appendChild(s);
+    });
+  }
+
+  var key = '';
+  var orders = [];
+
+  function toast(msg, bad) {
+    var t = document.createElement('div');
+    t.className = 'toast' + (bad ? ' bad' : '');
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 2600);
+  }
+
+  function badgeClass(st) {
+    var s = String(st || '');
+    if (s.indexOf('استلم') >= 0) return 'done';
+    if (s.indexOf('خلص') >= 0) return 'done';
+    if (s.indexOf('جاهز') >= 0) return 'ready';
+    if (s.indexOf('بتتجهز') >= 0) return 'wip';
+    return 'new';
+  }
+
+  function digits(p) {
+    var d = String(p || '').replace(/\D/g, '');
+    if (d.indexOf('0') === 0) d = '2' + d;
+    return d;
+  }
+
+  function waHref(o) {
+    var txt = 'السلام عليكم ' + (o.name || '') + '، بخصوص طلبك من مكتبة الزعيم (كود ' + code4(o.id) + ' — ' + (o.service || '') + ').';
+    return 'https://wa.me/' + digits(o.phone) + '?text=' + encodeURIComponent(txt);
+  }
+
+  function code4(id) {
+    var m = String(id || '').match(/(\d{4})$/);
+    return m ? m[1] : String(id || '');
+  }
+
+  function render() {
+    var box = $('list');
+    var active = orders.filter(function (o) {
+      var s = String(o.status || '');
+      return s.indexOf('استلم') === -1 && s.indexOf('خلص') === -1;
+    }).length;
+
+    $('counter').hidden = false;
+    $('active-count').textContent = active;
+    $('total-line').textContent = 'من ' + orders.length + ' طلب';
+
+    if (!orders.length) {
+      box.innerHTML = '<div class="empty">مفيش طلبات لسه. أول ما حد يبعت طلب من الأبلكيشن هيظهر هنا.</div>';
+      box.hidden = false;
+      $('foot').hidden = false;
+      return;
+    }
+
+    var html = '';
+    orders.forEach(function (o) {
+      var st = String(o.status || 'جديد');
+      html += '<article class="card">';
+      html += '<div class="card-head"><span class="code">' + esc(code4(o.id)) + '</span>';
+      html += '<span class="badge ' + badgeClass(st) + '">' + esc(st) + '</span></div>';
+      html += '<p class="who">' + esc(o.name || 'من غير اسم') + '</p>';
+      html += '<p class="line"><b>الموبايل:</b> ' + esc(o.phone || '—') + '</p>';
+      html += '<p class="line"><b>الخدمة:</b> ' + esc(o.service || '—') + '</p>';
+      if (o.details) html += '<div class="details">' + esc(o.details) + '</div>';
+      if (o.notes) html += '<p class="line" style="margin-top:8px"><b>ملاحظات:</b> ' + esc(o.notes) + '</p>';
+      html += '<p class="when">' + esc(o.when || '') + '</p>';
+
+      html += '<div class="acts">';
+      html += '<a class="call" href="tel:+' + esc(digits(o.phone)) + '">📞 اتصال</a>';
+      html += '<a class="wa" href="' + esc(waHref(o)) + '" target="_blank" rel="noopener">💬 واتساب</a>';
+      html += '</div>';
+
+      html += '<div class="status-row">';
+      ['بتتجهز', 'جاهزة', 'خلصت'].forEach(function (s) {
+        html += '<button type="button" data-id="' + esc(o.id) + '" data-status="' + esc(s) + '" class="' + (st === s ? 'on' : '') + '">' + esc(s) + '</button>';
+      });
+      html += '<button type="button" data-id="' + esc(o.id) + '" data-status="اتسلمت" class="delivered ' + (st === 'اتسلمت' ? 'on' : '') + '">تم التسليم ✓</button>';
+      html += '</div>';
+      html += '</article>';
+    });
+    box.innerHTML = html;
+    box.hidden = false;
+    $('foot').hidden = false;
+
+    Array.prototype.forEach.call(box.querySelectorAll('[data-status]'), function (b) {
+      b.addEventListener('click', function () {
+        setStatus(b.getAttribute('data-id'), b.getAttribute('data-status'));
+      });
+    });
+  }
+
+  function load(silent) {
+    return jsonp({ action: 'shop', key: key }).then(function (d) {
+      if (!d || !d.ok) {
+        if (d && d.error === 'denied') {
+          localStorage.removeItem(STORE);
+          key = '';
+          showGate('الكود غلط. جرّب تاني.');
+          return;
+        }
+        throw new Error('bad');
+      }
+      orders = d.orders || [];
+      render();
+      if (!silent) toast('اتحدّث');
+    }).catch(function () {
+      if (!silent) toast('مش قادر أوصل للطلبات. جرّب زرار تحديث.', true);
+      if (!orders.length) {
+        $('list').innerHTML = '<div class="empty">مش قادر أوصل للمكتبة دلوقتي. اتأكد من النت وجرّب «تحديث».</div>';
+        $('list').hidden = false;
+      }
+    });
+  }
+
+  function setStatus(id, status) {
+    var o = null;
+    for (var i = 0; i < orders.length; i++) if (orders[i].id === id) o = orders[i];
+    if (!o) return;
+    var old = o.status;
+    o.status = status;
+    render();
+    jsonp({ action: 'status', key: key, id: id, status: status }).then(function (d) {
+      if (d && d.ok) {
+        toast('اتحدّثت الحالة: ' + status);
+      } else {
+        o.status = old;
+        render();
+        toast('مش قادر أعدّل الحالة. جرّب تاني.', true);
+      }
+    }).catch(function () {
+      o.status = old;
+      render();
+      toast('مش قادر أوصل للمكتبة. جرّب تاني.', true);
+    });
+  }
+
+  function showGate(msg) {
+    $('gate').hidden = false;
+    $('list').hidden = true;
+    $('counter').hidden = true;
+    $('foot').hidden = true;
+    $('logout').hidden = true;
+    var e = $('gate-err');
+    if (msg) { e.textContent = msg; e.hidden = false; } else { e.hidden = true; }
+    $('key').value = '';
+    $('key').focus();
+  }
+
+  function enter() {
+    var v = String($('key').value || '').replace(/\D/g, '');
+    if (v.length < 4) {
+      $('gate-err').textContent = 'الكود ٤ أرقام على الأقل.';
+      $('gate-err').hidden = false;
+      return;
+    }
+    key = v;
+    $('gate').hidden = true;
+    jsonp({ action: 'shop', key: key }).then(function (d) {
+      if (d && d.ok) {
+        localStorage.setItem(STORE, key);
+        orders = d.orders || [];
+        $('logout').hidden = false;
+        render();
+      } else if (d && d.error === 'denied') {
+        key = '';
+        showGate('الكود غلط. جرّب تاني.');
+      } else {
+        key = '';
+        showGate('مش قادر أوصل للمكتبة. جرّب تاني.');
+      }
+    }).catch(function () {
+      key = '';
+      showGate('مش قادر أوصل للمكتبة. اتأكد من النت.');
+    });
+  }
+
+  $('enter').addEventListener('click', enter);
+  $('key').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); enter(); } });
+  $('refresh').addEventListener('click', function () { if (key) load(false); });
+  $('logout').addEventListener('click', function () {
+    localStorage.removeItem(STORE);
+    key = '';
+    orders = [];
+    showGate('');
+  });
+
+  key = localStorage.getItem(STORE) || '';
+  if (key) {
+    $('logout').hidden = false;
+    load(true);
+  } else {
+    showGate('');
+  }
+
+  setInterval(function () {
+    if (key && document.visibilityState === 'visible') load(true);
+  }, 60000);
+})();
+</script>
+</body>
+</html>
