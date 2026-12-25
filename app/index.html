@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مكتبة الزعيم — اطلب من المكتبة</title>
+<meta name="description" content="تطبيق مكتبة الزعيم للخدمات الإلكترونية: اطلب طباعة أو تصوير أو كتابة ورق، اختار خدمتك، ابعت طلبك على واتساب، وتابع طلبك بالكود.">
+<meta name="theme-color" content="#0B2B4C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مكتبة الزعيم">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#home">
+    <img src="../assets/img/logo-light.png" alt="مكتبة الزعيم للخدمات الإلكترونية" width="1489" height="342">
+  </a>
+</header>
+
+<main id="screens">
+
+  <section class="screen" id="home">
+    <h1 class="hero-title">مكتبة الزعيم<br><span>للخدمات الإلكترونية</span></h1>
+    <p class="hero-sub">اطلب ورقك وانت في مكانك. اختار الخدمة، ابعت طلبك، واستلمه من المحل.</p>
+
+    <a class="btn btn-gold btn-xl" href="#type">اطلب من المكتبة</a>
+    <a class="btn btn-ghost btn-xl" href="https://wa.me/201112097886" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+
+    <div class="info-card">
+      <p><b>المواعيد</b><br>السبت – الخميس: ٥ م – ١ ص<br>الجمعة إجازة</p>
+      <p><b>العنوان</b><br>العياط — شارع العبارة، جنب مسجد الشيخ حمزة</p>
+      <p class="muted">لو محتاج تعرف حالة طلبك، دوس «تابع طلبك» تحت.</p>
+    </div>
+    <a class="btn btn-soft" href="#track">تابع طلبك</a>
+  </section>
+
+  <section class="screen" id="type" hidden>
+    <button class="back" data-go="home">→ رجوع</button>
+    <h2 class="h2">انت مين؟</h2>
+    <p class="sub">اختار عشان نظهّرلك الخدمات اللي تخصك الأول.</p>
+    <div class="type-grid" id="type-grid"></div>
+  </section>
+
+  <section class="screen" id="services" hidden>
+    <button class="back" data-go="type">→ رجوع</button>
+    <h2 class="h2" id="services-title">الخدمات</h2>
+    <p class="sub">دوس على الخدمة اللي محتاجها.</p>
+    <div class="svc-list" id="svc-list"></div>
+    <a class="btn btn-soft" href="#order" data-svc="other">مش لاقي خدمتك؟ اكتبها لنا</a>
+  </section>
+
+  <section class="screen" id="order" hidden>
+    <button class="back" data-go="services">→ رجوع</button>
+    <h2 class="h2">طلبك</h2>
+    <p class="sub">املأ الخانتين دول وبس، وإحنا نكمل معاك على واتساب.</p>
+
+    <form id="order-form" novalidate>
+      <div class="svc-chip" id="order-svc">اختار خدمة</div>
+
+      <label class="field">
+        <span>اسمك</span>
+        <input id="f-name" type="text" autocomplete="name" placeholder="اسمك زي ما تحب ننادي بيه">
+      </label>
+
+      <label class="field">
+        <span>الموبايل</span>
+        <input id="f-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx">
+      </label>
+
+      <label class="field">
+        <span>ملاحظات (اختياري)</span>
+        <textarea id="f-notes" rows="2" placeholder="مثال: ٣ نسخ، أو عايزها النهاردة"></textarea>
+      </label>
+
+      <div class="attach">
+        <label class="btn btn-soft attach-btn">
+          صوّر الورقة
+          <input id="f-photo" type="file" accept="image/*" capture="environment" hidden>
+        </label>
+        <a class="btn btn-soft attach-btn" id="voice-btn" href="https://wa.me/201112097886" target="_blank" rel="noopener">احكي بصوتك</a>
+      </div>
+      <div id="photo-prev" class="photo-prev" hidden></div>
+
+      <p class="hint">الصورة والفويس نوت بيتبعتوا في نفس محادثة واتساب اللي هتفتحلك، عشان يبقوا مع الطلب.</p>
+
+      <p class="err" id="form-err" role="alert"></p>
+      <button class="btn btn-gold btn-xl" type="submit" id="submit-btn">ابعت الطلب على واتساب</button>
+    </form>
+  </section>
+
+  <section class="screen" id="done" hidden>
+    <div class="done-card">
+      <p class="eyebrow">طلبك جاهز</p>
+      <p class="code-label">كود طلبك</p>
+      <p class="code" id="done-code">----</p>
+      <p class="sub">احتفظ بالكود ده. بيه تتابع طلبك، وبيه تعرفنا عليه على واتساب.</p>
+    </div>
+    <a class="btn btn-gold btn-xl" id="done-wa" href="#" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
+    <p class="hint">لو الزرار مفتحش واتساب، افتح المحادثة وابعت الصورة أو الفويس نوت هناك.</p>
+    <a class="btn btn-soft" href="#track">تابع طلبك</a>
+    <a class="btn btn-ghost" href="#home">رجوع للبداية</a>
+  </section>
+
+  <section class="screen" id="track" hidden>
+    <button class="back" data-go="home">→ رجوع</button>
+    <h2 class="h2">تابع طلبك</h2>
+    <p class="sub">اكتب كود الطلب اللي خدته (٤ أرقام).</p>
+
+    <label class="field">
+      <span>كود الطلب</span>
+      <input id="f-code" type="tel" inputmode="numeric" maxlength="4" placeholder="1234">
+    </label>
+    <button class="btn btn-gold btn-xl" id="track-btn" type="button">شوف حالة طلبك</button>
+
+    <div id="track-out" class="track-out" hidden></div>
+
+    <a class="btn btn-soft" id="track-wa" href="https://wa.me/201112097886" target="_blank" rel="noopener">اسأل عن طلبك على واتساب</a>
+    <p class="hint">الحالة بتتحدّث من المكتبة. لو الكود مش ظاهر عندك، ابعتلنا على واتساب وهنقولك وصل لفين.</p>
+  </section>
+
+</main>
+
+<nav class="bottombar">
+  <a href="https://wa.me/201112097886" target="_blank" rel="noopener"><span>واتساب</span></a>
+  <a href="tel:+201112097886"><span>اتصال</span></a>
+  <a href="#track"><span>تابع طلبك</span></a>
+  <a href="#home"><span>البداية</span></a>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
