@@ -212,6 +212,7 @@
       name: name, phone: phone, notes: notes,
       serviceId: svc.id, serviceLabel: svc.label,
       type: state.type || '', time: new Date().toISOString(),
+      uid: uidNew(), sentAt: new Date().toISOString(),
       photoCount: state.photos.length
     };
 
@@ -225,7 +226,7 @@
     }, function () {
       order.code = String(Math.floor(1000 + Math.random() * 9000));
       order.offline = true;
-      finishOrder(order);
+      enqueueOrder(order).then(function () { finishOrder(order); }, function () { finishOrder(order); });
     });
   }
 
@@ -253,7 +254,7 @@
     var warn = $('done-warn');
     if (warn) {
       if (order.offline) {
-        warn.textContent = 'مش قادرين نسجّل طلبك في المكتبة دلوقتي (النت أو الخدمة). الكود اللي فوق مش مسجل عندنا، فابعت الطلب على واتساب دلوقتي عشان يوصلنا وهنأكدلك عليه.';
+        warn.textContent = 'طلبك محفوظ على موبايلك، وهيتسجل في المكتبة أول ما النت يرجع. الكود اللي فوق مؤقت، ولو حبيت ابعته على واتساب دلوقتي عشان يوصلنا فورًا.';
         warn.hidden = false;
       } else {
         warn.hidden = true;
@@ -280,7 +281,7 @@
       try { window.open(waLink(orderMessage(order)), '_blank'); } catch (err) {}
     }
 
-    if (photos.length) uploadAll(order, photos).then(openWa, openWa);
+    if (photos.length && !order.offline) uploadAll(order, photos).then(openWa, openWa);
     else openWa();
   }
 
@@ -351,6 +352,150 @@
     jsonp({ action: 'track', id: order.zid }).then(function (d) {
       if (d && d.ok) renderTrack(order, d.status, true);
     }, function () {});
+  }
+
+  /* ---------- طابور الطلبات وقت انقطاع النت ---------- */
+  var QKEY = 'zm_queue_v1';
+  var qBusy = false;
+
+  function uidNew() {
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    return 'q' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+  }
+
+  function loadQueue() {
+    try { return JSON.parse(localStorage.getItem(QKEY) || '[]') || []; } catch (e) { return []; }
+  }
+
+  function saveQueue(a) {
+    try { localStorage.setItem(QKEY, JSON.stringify((a || []).slice(0, 20))); } catch (e) {}
+  }
+
+  function queuePatch(item) {
+    saveQueue(loadQueue().map(function (x) { return x.uid === item.uid ? item : x; }));
+  }
+
+  function postOrderSync(p) {
+    return fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(p)
+    }).then(function (r) { return r.json(); });
+  }
+
+  function toastApp(msg, ms) {
+    var t = document.createElement('div');
+    t.className = 'app-toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, ms || 5000);
+  }
+
+  function updateQueueUI() {
+    var el = $('queue-note');
+    var n = loadQueue().length;
+    if (!el) return;
+    if (n) {
+      el.textContent = 'عندك ' + (n === 1 ? 'طلب محفوظ' : n + ' طلبات محفوظة') + ' على الموبايل، هيتسجل في المكتبة أول ما النت يرجع.';
+      el.hidden = false;
+    } else {
+      el.hidden = true;
+    }
+  }
+
+  function enqueueOrder(order) {
+    var item = {
+      uid: order.uid,
+      sentAt: order.sentAt,
+      name: order.name,
+      phone: order.phone,
+      notes: order.notes,
+      serviceId: order.serviceId,
+      serviceLabel: order.serviceLabel,
+      type: order.type,
+      code: order.code,
+      tries: 0,
+      photos: []
+    };
+    var q = loadQueue();
+    q.push(item);
+    saveQueue(q);
+    updateQueueUI();
+
+    // نحفظ الصور كمان لو الحجم يسمح (أقصى ١.٨ ميجا للطابور كله)
+    var budget = 1800000;
+    var used = 0;
+    var photos = state.photos.slice();
+    var chain = Promise.resolve();
+    photos.forEach(function (ph) {
+      chain = chain.then(function () {
+        return compressImage(ph.file, 1000, 0.6).then(function (d) {
+          if (!d || used + d.length > budget) return;
+          used += d.length;
+          item.photos.push(d);
+          queuePatch(item);
+        });
+      });
+    });
+    return chain;
+  }
+
+  function flushQueue() {
+    var q = loadQueue();
+    if (!q.length || qBusy) return Promise.resolve(0);
+    if (navigator.onLine === false) return Promise.resolve(0);
+    qBusy = true;
+    var sent = 0;
+
+    function step(i) {
+      if (i >= q.length) return Promise.resolve(sent);
+      var it = loadQueue()[i];
+      if (!it) return step(i + 1);
+      return jsonp({ action: 'next' }).then(function (d) {
+        if (!d || !d.ok || !d.id) throw new Error('no id');
+        var zid = d.id;
+        var m = String(zid).match(/(\d{4})$/);
+        var code = m ? m[1] : it.code;
+        return postOrderSync({
+          id: zid,
+          name: it.name,
+          phone: it.phone,
+          service: 'تطبيق — ' + it.serviceLabel,
+          details: (it.notes ? it.notes + ' | ' : '') + 'كود التطبيق: ' + code +
+            (it.type ? ' | نوع الزبون: ' + it.type : '') +
+            ' | أُرسل: ' + it.sentAt + (it.photos && it.photos.length ? ' | صور: ' + it.photos.length : '')
+        }).then(function (res) {
+          if (!res || !res.ok) throw new Error('post failed');
+          // اتسجل: نشيله من الطابور ونحفظه في طلبات الموبايل بالكود الحقيقي
+          saveQueue(loadQueue().filter(function (x) { return x.uid !== it.uid; }));
+          var rec = {
+            code: code, zid: zid, name: it.name, phone: it.phone, notes: it.notes,
+            serviceId: it.serviceId, serviceLabel: it.serviceLabel, type: it.type,
+            time: it.sentAt, photoCount: (it.photos || []).length
+          };
+          var all = loadOrders();
+          all.unshift(rec);
+          try { localStorage.setItem(STORE, JSON.stringify(all.slice(0, 50))); } catch (e) {}
+          sent++;
+          updateQueueUI();
+          toastApp('طلبك اللي كان محفوظ اتسجل في المكتبة، كودك ' + code, 7000);
+          return step(i + 1);
+        });
+      }, function () {
+        it.tries = (it.tries || 0) + 1;
+        queuePatch(it);
+        return step(i + 1);
+      });
+    }
+
+    return step(0).then(function (n) {
+      qBusy = false;
+      updateQueueUI();
+      return n;
+    }, function () {
+      qBusy = false;
+      return 0;
+    });
   }
 
   /* ---------- صور الورق ---------- */
@@ -613,6 +758,13 @@
       });
     });
     renderPhotos();
+
+    updateQueueUI();
+    flushQueue();
+    window.addEventListener('online', function () { flushQueue(); });
+    setInterval(function () {
+      if (document.visibilityState === 'visible') flushQueue();
+    }, 60000);
 
     window.addEventListener('hashchange', route);
     route();
