@@ -60,6 +60,10 @@
     if (post.link) {
       var more = el('a', 'card-link', post.linkText || 'اعرف أكتر');
       more.href = post.link;
+      if (/^https?:\/\//i.test(post.link)) {
+        more.target = '_blank';
+        more.rel = 'noopener';
+      }
       body.appendChild(more);
     }
     card.appendChild(body);
