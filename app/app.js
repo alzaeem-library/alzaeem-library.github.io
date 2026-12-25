@@ -473,7 +473,7 @@
             serviceId: it.serviceId, serviceLabel: it.serviceLabel, type: it.type,
             time: it.sentAt, photoCount: (it.photos || []).length
           };
-          var all = loadOrders();
+          var all = loadOrders().filter(function (x) { return !(String(x.code) === String(it.code) && !x.zid); });
           all.unshift(rec);
           try { localStorage.setItem(STORE, JSON.stringify(all.slice(0, 50))); } catch (e) {}
           sent++;
