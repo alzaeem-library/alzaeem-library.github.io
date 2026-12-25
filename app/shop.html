@@ -30,6 +30,18 @@ header.top{background:var(--navy);color:#fff;padding:12px 14px;position:sticky;t
 
 main{max-width:620px;margin:0 auto;padding:16px 14px 40px}
 
+.keylink{margin-top:8px;width:100%;background:rgba(255,255,255,.12);border:0;color:#fff;font-family:'Kufi',sans-serif;font-size:.82rem;font-weight:700;padding:9px;border-radius:12px;cursor:pointer}
+.keylink:active{background:rgba(255,255,255,.24)}
+.keybox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px}
+.keybox h2{font-family:'Kufi',sans-serif;font-size:1.05rem;margin:0 0 6px}
+.knote{color:var(--muted);font-size:.85rem;margin:0 0 12px;line-height:1.5}
+.kfield{display:block;margin:0 0 10px}
+.kfield span{display:block;font-size:.9rem;font-weight:600;margin-bottom:4px}
+.kfield input{width:100%;padding:13px;border-radius:12px;border:1.5px solid var(--line);font-family:inherit;font-size:1.15rem;text-align:center;letter-spacing:.2em;direction:ltr}
+.kfield input:focus{outline:3px solid rgba(245,194,66,.5);border-color:var(--gold)}
+.kacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.kacts button{min-height:52px;border-radius:13px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-family:'Kufi',sans-serif;font-weight:700;font-size:.95rem;cursor:pointer}
+.kacts button.primary{background:var(--gold);border-color:var(--gold)}
 .gate{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 18px;margin-top:12px;text-align:center}
 .gate h2{font-family:'Kufi',sans-serif;margin:0 0 6px;font-size:1.2rem}
 .gate p{color:var(--muted);margin:0 0 16px;font-size:.95rem}
@@ -81,6 +93,7 @@ main{max-width:620px;margin:0 auto;padding:16px 14px 40px}
     </div>
   </div>
   <div class="counter" id="counter" hidden><b id="active-count">0</b> طلب مستني <span class="muted2" id="total-line"></span></div>
+  <button class="keylink" id="keylink" type="button" hidden>تغيير الكود السري</button>
 </header>
 
 <main>
@@ -92,6 +105,19 @@ main{max-width:620px;margin:0 auto;padding:16px 14px 40px}
     <p class="err" id="gate-err" hidden></p>
   </section>
 
+  <section class="keybox" id="keybox" hidden>
+    <h2>تغيير الكود السري</h2>
+    <p class="knote">الكود بيتحفظ في شيت المكتبة، فبيشتغل من أي موبايل. الأجهزة اللي داخلة دلوقتي هتفضل داخلة.</p>
+    <label class="kfield"><span>الكود الحالي</span><input id="k-old" type="tel" inputmode="numeric" maxlength="8" autocomplete="off"></label>
+    <label class="kfield"><span>الكود الجديد (٤–٨ أرقام)</span><input id="k-new" type="tel" inputmode="numeric" maxlength="8" autocomplete="off"></label>
+    <label class="kfield"><span>تأكيد الكود الجديد</span><input id="k-new2" type="tel" inputmode="numeric" maxlength="8" autocomplete="off"></label>
+    <p class="err" id="k-err" hidden></p>
+    <div class="kacts">
+      <button type="button" id="k-save" class="primary">حفظ الكود</button>
+      <button type="button" id="k-cancel">إلغاء</button>
+    </div>
+  </section>
+
   <section id="list" hidden></section>
   <p class="foot" id="foot" hidden>بيتحدّث لوحده كل دقيقة.</p>
 </main>
@@ -100,7 +126,8 @@ main{max-width:620px;margin:0 auto;padding:16px 14px 40px}
 (function () {
   'use strict';
   var API = 'https://script.google.com/macros/s/AKfycbyko14fgr4_rlA0jXdHMnBplw1BPKhIjJctkrhCS5wd_UJuG4LjpOLFpvZlph6scrjT-A/exec';
-  var STORE = 'zm_shop_key_v1';
+  var STORE = 'zm_shop_token_v1';
+  var OLD_STORE = 'zm_shop_key_v1';
   var STATUSES = [
     { s: 'بتتجهز', cls: 'wip' },
     { s: 'جاهزة', cls: 'ready' },
@@ -137,7 +164,7 @@ main{max-width:620px;margin:0 auto;padding:16px 14px 40px}
     });
   }
 
-  var key = '';
+  var token = '';
   var orders = [];
 
   function toast(msg, bad) {
@@ -254,12 +281,12 @@ main{max-width:620px;margin:0 auto;padding:16px 14px 40px}
   }
 
   function load(silent) {
-    return jsonp({ action: 'shop', key: key }).then(function (d) {
+    return jsonp({ action: 'shop', token: token }).then(function (d) {
       if (!d || !d.ok) {
         if (d && d.error === 'denied') {
           localStorage.removeItem(STORE);
-          key = '';
-          showGate('الكود غلط. جرّب تاني.');
+          token = '';
+          showGate('الجلسة انتهت. ادخل بالكود تاني.');
           return;
         }
         throw new Error('bad');
@@ -283,7 +310,7 @@ main{max-width:620px;margin:0 auto;padding:16px 14px 40px}
     var old = o.status;
     o.status = status;
     render();
-    jsonp({ action: 'status', key: key, id: id, status: status }).then(function (d) {
+    jsonp({ action: 'status', token: token, id: id, status: status }).then(function (d) {
       if (d && d.ok) {
         toast('اتحدّثت الحالة: ' + status);
       } else {
@@ -304,6 +331,8 @@ main{max-width:620px;margin:0 auto;padding:16px 14px 40px}
     $('counter').hidden = true;
     $('foot').hidden = true;
     $('logout').hidden = true;
+    $('keylink').hidden = true;
+    $('keybox').hidden = true;
     var e = $('gate-err');
     if (msg) { e.textContent = msg; e.hidden = false; } else { e.hidden = true; }
     $('key').value = '';
@@ -317,47 +346,106 @@ main{max-width:620px;margin:0 auto;padding:16px 14px 40px}
       $('gate-err').hidden = false;
       return;
     }
-    key = v;
     $('gate').hidden = true;
-    jsonp({ action: 'shop', key: key }).then(function (d) {
-      if (d && d.ok) {
-        localStorage.setItem(STORE, key);
-        orders = d.orders || [];
+    login(v);
+  }
+
+  function login(code) {
+    jsonp({ action: 'login', key: code }).then(function (d) {
+      if (d && d.ok && d.token) {
+        token = d.token;
+        localStorage.setItem(STORE, token);
+        localStorage.removeItem(OLD_STORE);
         $('logout').hidden = false;
-        render();
+        $('keylink').hidden = false;
+        load(true);
       } else if (d && d.error === 'denied') {
-        key = '';
+        token = '';
         showGate('الكود غلط. جرّب تاني.');
       } else {
-        key = '';
+        token = '';
         showGate('مش قادر أوصل للمكتبة. جرّب تاني.');
       }
     }).catch(function () {
-      key = '';
+      token = '';
       showGate('مش قادر أوصل للمكتبة. اتأكد من النت.');
     });
   }
 
   $('enter').addEventListener('click', enter);
   $('key').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); enter(); } });
-  $('refresh').addEventListener('click', function () { if (key) load(false); });
+  $('refresh').addEventListener('click', function () { if (token) load(false); });
   $('logout').addEventListener('click', function () {
     localStorage.removeItem(STORE);
-    key = '';
+    token = '';
     orders = [];
     showGate('');
   });
 
-  key = localStorage.getItem(STORE) || '';
-  if (key) {
+  /* تغيير الكود */
+  function openKeyBox() {
+    $('keybox').hidden = false;
+    $('k-err').hidden = true;
+    $('k-old').value = '';
+    $('k-new').value = '';
+    $('k-new2').value = '';
+    $('k-old').focus();
+  }
+
+  function closeKeyBox() {
+    $('keybox').hidden = true;
+    $('k-err').hidden = true;
+  }
+
+  $('keylink').addEventListener('click', openKeyBox);
+  $('k-cancel').addEventListener('click', closeKeyBox);
+
+  $('k-save').addEventListener('click', function () {
+    var oldV = String($('k-old').value || '').replace(/\D/g, '');
+    var n1 = String($('k-new').value || '').replace(/\D/g, '');
+    var n2 = String($('k-new2').value || '').replace(/\D/g, '');
+    var e = $('k-err');
+    function bad(msg) { e.textContent = msg; e.hidden = false; }
+    if (!oldV) return bad('اكتب الكود الحالي.');
+    if (n1.length < 4 || n1.length > 8) return bad('الكود الجديد لازم من ٤ لـ ٨ أرقام.');
+    if (n1 !== n2) return bad('الكود الجديد وتأكيده مش زي بعض.');
+    if (n1 === oldV) return bad('الكود الجديد لازم يكون مختلف عن القديم.');
+    e.hidden = true;
+    $('k-save').disabled = true;
+    jsonp({ action: 'setkey', token: token, old: oldV, newkey: n1 }).then(function (d) {
+      $('k-save').disabled = false;
+      if (d && d.ok) {
+        closeKeyBox();
+        toast('اتغيّر الكود السري');
+      } else if (d && d.error === 'bad_old') {
+        bad('الكود الحالي غلط.');
+      } else if (d && d.error === 'bad_new') {
+        bad('الكود الجديد لازم من ٤ لـ ٨ أرقام.');
+      } else if (d && d.error === 'denied') {
+        bad('الجلسة انتهت. ادخل بالكود تاني.');
+      } else {
+        bad('مش قادر أحفظ الكود. جرّب تاني.');
+      }
+    }).catch(function () {
+      $('k-save').disabled = false;
+      bad('مش قادر أوصل للمكتبة. جرّب تاني.');
+    });
+  });
+
+  token = localStorage.getItem(STORE) || '';
+  var oldKey = localStorage.getItem(OLD_STORE) || '';
+  if (token) {
     $('logout').hidden = false;
+    $('keylink').hidden = false;
     load(true);
+  } else if (oldKey) {
+    login(oldKey);
   } else {
     showGate('');
   }
 
   setInterval(function () {
-    if (key && document.visibilityState === 'visible') load(true);
+    if (token && document.visibilityState === 'visible') load(true);
   }, 60000);
 })();
 </script>
