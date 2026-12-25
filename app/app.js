@@ -380,6 +380,13 @@
     renderPhotos();
   }
 
+  function photosWord(n) {
+    if (n === 1) return 'صورة واحدة';
+    if (n === 2) return 'صورتين';
+    if (n <= 10) return n + ' صور';
+    return n + ' صورة';
+  }
+
   function renderPhotos() {
     var box = $('photo-prev'), count = $('photo-count');
     if (!box) return;
@@ -394,8 +401,9 @@
     });
     box.hidden = state.photos.length === 0;
     if (count) {
-      count.hidden = state.photos.length === 0;
-      count.textContent = state.photos.length ? ('معاك ' + state.photos.length + ' صورة، وهتترفع للمكتبة مع الطلب.') : '';
+      var n = state.photos.length;
+      count.hidden = n === 0;
+      count.textContent = n ? ('معاك ' + photosWord(n) + '، وهتترفع للمكتبة مع الطلب.') : '';
     }
     Array.prototype.forEach.call(box.querySelectorAll('[data-del]'), function (b) {
       b.addEventListener('click', function () { removePhoto(parseInt(b.getAttribute('data-del'), 10)); });
