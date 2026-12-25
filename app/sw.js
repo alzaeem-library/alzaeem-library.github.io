@@ -1,5 +1,5 @@
 /* Service worker — تخزين بسيط عشان التطبيق يفتح على نت ضعيف */
-var CACHE = 'zm-app-v1';
+var CACHE = 'zm-app-v2';
 var SHELL = [
   './',
   './index.html',
