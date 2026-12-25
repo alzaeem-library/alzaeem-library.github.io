@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="مكتبة الزعيم">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="app.css?v=5">
+<link rel="stylesheet" href="app.css?v=6">
 </head>
 <body>
 
@@ -66,9 +66,22 @@
   <section class="screen" id="order" hidden>
     <button class="back" data-go="services">→ رجوع</button>
     <h2 class="h2">طلبك</h2>
-    <p class="sub">املأ الخانتين دول وبس، وإحنا نكمل معاك على واتساب.</p>
+    <p class="sub">اتكلم وقول طلبك بصوتك، أو اكتبه. الاتنين ينفعوا.</p>
+
+    <div class="voice-box">
+      <button type="button" class="btn btn-gold btn-xl mic-btn" id="mic-btn" aria-pressed="false">
+        <span class="mic-ico" aria-hidden="true">🎙️</span><span id="mic-label">اتكلم واطلب</span>
+      </button>
+      <p class="voice-status" id="voice-status" hidden></p>
+    </div>
+    <p class="hint" id="voice-unsupported" hidden>المتصفح ده مش بيدعم الكلام. اكتب طلبك تحت، أو سجّل صوتك وابعته على واتساب من الزرار اللي تحت.</p>
 
     <form id="order-form" novalidate>
+      <label class="field">
+        <span>طلبك</span>
+        <textarea id="f-notes" rows="3" placeholder="مثال: عايز أطبع الورقة دي ٣ نسخ"></textarea>
+      </label>
+
       <div class="svc-chip" id="order-svc">اختار خدمة</div>
 
       <label class="field">
@@ -79,11 +92,6 @@
       <label class="field">
         <span>الموبايل</span>
         <input id="f-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx">
-      </label>
-
-      <label class="field">
-        <span>ملاحظات (اختياري)</span>
-        <textarea id="f-notes" rows="2" placeholder="مثال: ٣ نسخ، أو عايزها النهاردة"></textarea>
       </label>
 
       <div class="attach">
@@ -148,6 +156,6 @@
   <a href="#home"><span>البداية</span></a>
 </nav>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
