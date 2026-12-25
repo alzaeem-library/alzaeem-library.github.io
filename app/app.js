@@ -285,7 +285,8 @@
     var idx = mapStatus(statusText);
     var html = '';
     html += '<h3>طلب رقم ' + esc(order.code) + '</h3>';
-    html += '<p class="meta">' + esc(order.serviceLabel) + ' · ' + esc(order.name) + ' · ' + esc(order.phone) + '</p>';
+    if (order.metaOnly) html += '<p class="meta">حالة الطلب من المكتبة</p>';
+    else html += '<p class="meta">' + esc(order.serviceLabel) + ' · ' + esc(order.name) + ' · ' + esc(order.phone) + '</p>';
     html += '<ul class="steps">';
     STEPS.forEach(function (s, i) {
       var cls = i < idx ? 'done' : (i === idx ? 'now' : '');
@@ -314,9 +315,19 @@
 
     var order = findOrder(code);
     if (!order) {
-      out.innerHTML = '<p class="warn">الكود ده مش محفوظ على الجهاز. لو بعتت الطلب من موبايل تاني، ابعتلنا على واتساب بالكود وهنقولك حالته.</p>';
-      out.hidden = false;
+      // مش محفوظ على الجهاز (موبايل تاني): بنسأل المكتبة بالكود نفسه
       $('track-wa').href = waLink('السلام عليكم، عايز أعرف حالة طلب رقم ' + code + '.');
+      out.innerHTML = '<p class="warn">بندوّر على طلبك في المكتبة…</p>';
+      out.hidden = false;
+      jsonp({ action: 'track', id: code }).then(function (d) {
+        if (d && d.ok) {
+          renderTrack({ code: code, metaOnly: true }, d.status, true);
+        } else {
+          out.innerHTML = '<p class="warn">مفيش طلب بالكود ده عند المكتبة. اتأكد من الكود، أو ابعتلنا على واتساب بالكود وهنقولك حالته.</p>';
+        }
+      }, function () {
+        out.innerHTML = '<p class="warn">مش قادرين نوصل للمكتبة دلوقتي. جرّب تاني بعد شوية، أو ابعتلنا على واتساب بالكود.</p>';
+      });
       return;
     }
 
