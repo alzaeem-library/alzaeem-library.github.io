@@ -7,24 +7,26 @@
   var STORE = 'zm_app_orders_v1';
 
   var TYPES = [
-    { id: 'student',  label: 'طالب',        ico: '🎓' },
-    { id: 'senior',   label: 'كبير سن',     ico: '🧓', big: true },
-    { id: 'man',      label: 'راجل',        ico: '👨' },
-    { id: 'woman',    label: 'ست',          ico: '👩' },
-    { id: 'provider', label: 'صاحب خدمة',   ico: '🧰' }
+    { id: 'student',   label: 'طالب',              ico: '🎓', order: ['print', 'qureo', 'school', 'bind', 'cv', 'write', 'digital', 'other'] },
+    { id: 'employee',  label: 'موظف',              ico: '💼', order: ['print', 'write', 'cv', 'digital', 'bind', 'army', 'other'] },
+    { id: 'housewife', label: 'ست بيت',            ico: '🏠', order: ['tamween', 'print', 'digital', 'school', 'write', 'bind', 'other'] },
+    { id: 'parent',    label: 'ولي أمر',           ico: '👨‍👩‍👦', order: ['school', 'print', 'qureo', 'bind', 'digital', 'write', 'tamween', 'other'] },
+    { id: 'senior',    label: 'كبير سن',           ico: '🧓', big: true, order: ['tamween', 'digital', 'print', 'write', 'other'] },
+    { id: 'gov',       label: 'صاحب خدمة حكومية',  ico: '🏛️', order: ['digital', 'army', 'print', 'write', 'cv', 'bind', 'other'] },
+    { id: 'jobseeker', label: 'بيدور على شغل',     ico: '🔎', order: ['cv', 'print', 'digital', 'army', 'write', 'qureo', 'other'] }
   ];
 
   var SERVICES = [
-    { id: 'print',    label: 'طباعة وتصوير',                 ico: '🖨️', first: ['student', 'provider'] },
-    { id: 'write',    label: 'كتابة ورق وتعديله',             ico: '✍️', first: ['man', 'woman', 'provider'] },
-    { id: 'cv',       label: 'سيرة ذاتية',                    ico: '📄', first: ['man', 'woman', 'student'] },
-    { id: 'army',     label: 'شهادات التجنيد',                ico: '🎖️', first: ['man', 'student'] },
-    { id: 'tamween',  label: 'التموين',                       ico: '🛒', first: ['woman', 'senior'] },
-    { id: 'digital',  label: 'خدمات مصر الرقمية',             ico: '📱', first: ['man', 'woman', 'senior'] },
-    { id: 'qureo',    label: 'كيريو والامتحانات',             ico: '💻', first: ['student'] },
-    { id: 'school',   label: 'الأدوات المدرسية',              ico: '📚', first: ['student'] },
-    { id: 'bind',     label: 'تجليد ولامينيش',                ico: '📎', first: ['student', 'provider'] },
-    { id: 'other',    label: 'حاجة تانية',                    ico: '💬', first: [] }
+    { id: 'print',   label: 'طباعة وتصوير',        ico: '🖨️' },
+    { id: 'write',   label: 'كتابة ورق وتعديله',   ico: '✍️' },
+    { id: 'cv',      label: 'سيرة ذاتية',          ico: '📄' },
+    { id: 'army',    label: 'شهادات التجنيد',      ico: '🎖️' },
+    { id: 'tamween', label: 'التموين',             ico: '🛒' },
+    { id: 'digital', label: 'خدمات مصر الرقمية',   ico: '📱' },
+    { id: 'qureo',   label: 'كيريو والامتحانات',   ico: '💻' },
+    { id: 'school',  label: 'الأدوات المدرسية',    ico: '📚' },
+    { id: 'bind',    label: 'تجليد ولامينيش',      ico: '📎' },
+    { id: 'other',   label: 'حاجة تانية',          ico: '💬' }
   ];
 
   var STEPS = ['بتتجهز', 'جاهزة تعالى خدها', 'خلصت', 'استلمتها'];
@@ -138,11 +140,14 @@
 
   function renderServices() {
     var box = $('svc-list');
-    var t = state.type;
+    var t = null;
+    for (var i = 0; i < TYPES.length; i++) if (TYPES[i].id === state.type) t = TYPES[i];
+    var order = (t && t.order) || [];
     var list = SERVICES.slice().sort(function (a, b) {
-      var fa = a.first.indexOf(t) >= 0 ? 0 : 1;
-      var fb = b.first.indexOf(t) >= 0 ? 0 : 1;
-      return fa - fb;
+      var ia = order.indexOf(a.id), ib = order.indexOf(b.id);
+      if (ia < 0) ia = 99;
+      if (ib < 0) ib = 99;
+      return ia - ib;
     });
     box.innerHTML = '';
     list.forEach(function (s) {
