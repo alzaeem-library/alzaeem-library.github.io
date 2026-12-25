@@ -1,5 +1,5 @@
 /* Service worker — تخزين بسيط عشان التطبيق يفتح على نت ضعيف */
-var CACHE = 'zm-app-v2';
+var CACHE = 'zm-app-v3';
 var SHELL = [
   './',
   './index.html',
@@ -24,27 +24,18 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  // طلبات الـApps Script والخطوط على نطاقات تانية: من الشبكة
-  if (url.origin !== location.origin) return;
+  if (url.origin !== location.origin) return;   // الطلبات الخارجية زي Apps Script: من الشبكة
 
-  if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        return res;
-      }).catch(function () { return caches.match('./index.html'); })
-    );
-    return;
-  }
-
+  // الشبكة الأول (عشان أي تحديث يوصل)، والكاش بديل لما النت يقطع
   e.respondWith(
-    caches.match(req).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        return res;
+    fetch(req).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) {
+        if (hit) return hit;
+        if (req.mode === 'navigate') return caches.match('./index.html');
       });
     })
   );
