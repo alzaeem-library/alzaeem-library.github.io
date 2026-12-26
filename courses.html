@@ -19,7 +19,7 @@
 <link rel="preload" href="assets/fonts/noto-kufi-arabic-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/noto-sans-arabic-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -46,7 +46,6 @@
       <a href="ai.html">أدوات ذكاء اصطناعي</a>
       <a href="courses.html" aria-current="page">دورات وشروحات</a>
       <a href="posts.html">المنشورات</a>
-      <a href="track.html">تتبع الطلب</a>
       <a href="contact.html">تواصل</a>
     </nav>
   </div>
@@ -62,7 +61,6 @@
         <a href="ai.html">أدوات ذكاء اصطناعي</a>
         <a href="courses.html">دورات وشروحات</a>
         <a href="posts.html">المنشورات</a>
-        <a href="track.html">تتبع الطلب</a>
         <a href="contact.html">تواصل</a>
       <a href="https://wa.me/201112097886" class="btn btn-gold btn-sm" style="margin-top:12px">كلّمنا على واتساب</a>
     </div>
@@ -73,39 +71,15 @@
 
 <section class="page-head">
   <div class="wrap">
-    <div style="display:flex;align-items:center;gap:14px">
-      <img src="assets/img/khaled.jpg" alt="خالد شعبان — مكتبة الزعيم" width="72" height="72" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #F5C242;flex:none">
-      <p class="eyebrow" style="margin:0">دورات وشروحات</p>
-    </div>
-    <h1 style="margin:14px 0 14px">هنتعلم مع بعض، بالراحة.</h1>
-    <p>أربع مسارات: الذكاء الاصطناعي، وخدمات المكتبة، ووورد، وإكسل. كل مسار دروس قصيرة بالعربي المصري، تقراها على الموبايل، وفيها خطوات ومثال عملي. بننزل درس جديد كل يوم.</p>
+    <p class="eyebrow">دورات وشروحات</p>
+    <h1>هنتعلم مع بعض، بالراحة.</h1>
+    <p>الدروس بتتكتب دلوقتي، وهتنزل هنا واحدة واحدة. لغاية ما تجهز، لو محتاج مساعدة في حاجة معينة، إحنا موجودين.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="src-list">
-      <a class="src-card" href="ai-1.html" style="text-decoration:none;color:inherit">
-        <h3>تعليم الذكاء الاصطناعي</h3>
-        <p>الدرس ١: يعني إيه ذكاء اصطناعي، وإيه اللي ينفع تعمله في يومك</p>
-        <span class="src-badge is-mix">الدرس ١</span>
-      </a>
-      <a class="src-card" href="services-1.html" style="text-decoration:none;color:inherit">
-        <h3>خدمات المكتبة</h3>
-        <p>الدرس ١: الطباعة والتصوير — تيجي بإيه وتستلم إيه</p>
-        <span class="src-badge is-mix">الدرس ١</span>
-      </a>
-      <a class="src-card" href="word-1.html" style="text-decoration:none;color:inherit">
-        <h3>وورد</h3>
-        <p>الدرس ١: وورد — من ملف فاضي لصفحة مظبوطة</p>
-        <span class="src-badge is-mix">الدرس ١</span>
-      </a>
-      <a class="src-card" href="excel-1.html" style="text-decoration:none;color:inherit">
-        <h3>إكسل</h3>
-        <p>الدرس ١: إكسل — أول جدول وأول مجموع</p>
-        <span class="src-badge is-mix">الدرس ١</span>
-      </a>
-    </div>
+    <div class="src-list" id="courses-list"></div>
   </div>
 </section>
 
@@ -134,7 +108,6 @@
           <a href="ai.html">أدوات ذكاء اصطناعي</a>
           <a href="courses.html">دورات وشروحات</a>
           <a href="posts.html">المنشورات</a>
-          <a href="track.html">تتبع الطلب</a>
           <a href="contact.html">تواصل</a>
         </div>
       </div>
@@ -157,7 +130,7 @@
 </a>
 
 <script src="data/courses.js"></script>
-<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/site.js?v=4"></script>
 
 <nav class="mobile-bar" aria-label="قائمة سريعة">
   <a href="index.html">الرئيسية</a>
