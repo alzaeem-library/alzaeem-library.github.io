@@ -19,7 +19,7 @@
 <link rel="preload" href="assets/fonts/noto-kufi-arabic-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/noto-sans-arabic-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css?v=8">
+<link rel="stylesheet" href="assets/css/style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">روح للمحتوى</a>
@@ -80,7 +80,18 @@
 <section>
   <div class="wrap">
     <div class="src-list" id="jobs-list"></div>
-    <p class="src-note">آخر مراجعة للروابط: <span id="jobs-list-checked">٢٢ ديسمبر ٢٠٢٦</span>. لو لينك وقف، كلّمنا وإحنا نشيله.</p>
+    <p class="src-note">آخر مراجعة للروابط: <span id="jobs-list-checked">٢٧ ديسمبر ٢٠٢٦</span>. لو لينك وقف، كلّمنا وإحنا نشيله.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">إعلانات وظائف نزلت جديد</h2>
+      <p class="section-sub">بنقراها من «مدونة وظيفتى» وبتظهر هنا لوحدها كل ساعة. الإعلان اللي ميعاده خلص بنعلّمه «انتهى» عشان متضيّعش وقتك فيه.</p>
+    </div>
+    <div id="jobs-feed"></div>
+    <p class="src-note" id="jobs-updated">بيتحدّث كل ساعة</p>
   </div>
 </section>
 
@@ -131,7 +142,8 @@
 </a>
 
 <script src="data/jobs.js"></script>
-<script src="assets/js/site.js?v=6"></script>
+<script src="assets/js/site.js?v=7"></script>
+<script src="assets/js/jobs-feed.js"></script>
 
 <nav class="mobile-bar" aria-label="قائمة سريعة">
   <a href="index.html">الرئيسية</a>
