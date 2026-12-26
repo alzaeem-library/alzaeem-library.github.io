@@ -62,6 +62,11 @@
       : (post.link ? [{ href: post.link, text: post.linkText || 'افتح اللينك' }] : []);
     btns.forEach(function (b, i) {
       var cta = el('a', 'btn ' + (b.style === 'soft' ? 'btn-soft' : 'btn-gold'), b.text);
+      if (b.style === 'soft') {
+        cta.style.background = '#fff';
+        cta.style.color = 'var(--navy)';
+        cta.style.border = '2px solid rgba(11,43,76,.35)';
+      }
       cta.href = b.href;
       cta.style.marginTop = i === 0 ? '14px' : '10px';
       cta.style.display = 'inline-block';
