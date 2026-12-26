@@ -7,17 +7,21 @@
   var STORE = 'zm_app_orders_v1';
 
   var TYPES = [
-    { id: 'student',   label: 'طالب',              ico: '🎓', order: ['print', 'qureo', 'school', 'bind', 'cv', 'write', 'digital', 'other'] },
-    { id: 'employee',  label: 'موظف',              ico: '💼', order: ['print', 'write', 'cv', 'digital', 'bind', 'army', 'other'] },
-    { id: 'housewife', label: 'ست بيت',            ico: '🏠', order: ['tamween', 'print', 'digital', 'school', 'write', 'bind', 'other'] },
-    { id: 'parent',    label: 'ولي أمر',           ico: '👨‍👩‍👦', order: ['school', 'print', 'qureo', 'bind', 'digital', 'write', 'tamween', 'other'] },
-    { id: 'senior',    label: 'كبير سن',           ico: '🧓', big: true, order: ['tamween', 'digital', 'print', 'write', 'other'] },
-    { id: 'gov',       label: 'صاحب خدمة حكومية',  ico: '🏛️', order: ['digital', 'army', 'print', 'write', 'cv', 'bind', 'other'] },
-    { id: 'jobseeker', label: 'بيدور على شغل',     ico: '🔎', order: ['cv', 'print', 'digital', 'army', 'write', 'qureo', 'other'] }
+    { id: 'student',   label: 'طالب',              ico: '🎓', order: ['print', 'scan', 'drives', 'discs', 'qureo', 'school', 'research', 'bind', 'cv', 'write', 'digital', 'medical', 'other'] },
+    { id: 'employee',  label: 'موظف',              ico: '💼', order: ['print', 'scan', 'drives', 'discs', 'research', 'write', 'cv', 'digital', 'medical', 'bind', 'army', 'other'] },
+    { id: 'housewife', label: 'ست بيت',            ico: '🏠', order: ['medical', 'tamween', 'print', 'scan', 'drives', 'discs', 'digital', 'school', 'research', 'write', 'bind', 'other'] },
+    { id: 'parent',    label: 'ولي أمر',           ico: '👨‍👩‍👦', order: ['medical', 'school', 'research', 'print', 'scan', 'drives', 'discs', 'qureo', 'bind', 'digital', 'write', 'tamween', 'other'] },
+    { id: 'senior',    label: 'كبير سن',           ico: '🧓', big: true, order: ['medical', 'tamween', 'digital', 'research', 'print', 'scan', 'drives', 'discs', 'write', 'other'] },
+    { id: 'gov',       label: 'صاحب خدمة حكومية',  ico: '🏛️', order: ['medical', 'digital', 'army', 'research', 'print', 'scan', 'drives', 'discs', 'write', 'cv', 'bind', 'other'] },
+    { id: 'jobseeker', label: 'بيدور على شغل',     ico: '🔎', order: ['cv', 'print', 'research', 'scan', 'drives', 'discs', 'digital', 'medical', 'army', 'write', 'qureo', 'other'] }
   ];
 
   var SERVICES = [
     { id: 'print',   label: 'طباعة وتصوير',        ico: '🖨️' },
+    { id: 'scan',    label: 'مسح ضوئي (سكانر)',    ico: '📠' },
+    { id: 'drives',  label: 'تحميل فلاشة/هارد',    ico: '💾' },
+    { id: 'discs',   label: 'نسخ أسطوانات',        ico: '💿' },
+    { id: 'medical', label: 'لجان طبية وتأمين صحي (مجانًا)', ico: '🩺' },
     { id: 'write',   label: 'كتابة ورق وتعديله',   ico: '✍️' },
     { id: 'cv',      label: 'سيرة ذاتية',          ico: '📄' },
     { id: 'army',    label: 'شهادات التجنيد',      ico: '🎖️' },
@@ -25,6 +29,7 @@
     { id: 'digital', label: 'خدمات مصر الرقمية',   ico: '📱' },
     { id: 'qureo',   label: 'كيريو والامتحانات',   ico: '💻' },
     { id: 'school',  label: 'الأدوات المدرسية',    ico: '📚' },
+    { id: 'research',label: 'أبحاث ومشاريع',       ico: '📑' },
     { id: 'bind',    label: 'تجليد ولامينيش',      ico: '📎' },
     { id: 'other',   label: 'حاجة تانية',          ico: '💬' }
   ];
