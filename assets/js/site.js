@@ -211,5 +211,5 @@
   var all = window.POSTS || [];
   var published = all.filter(function (p) { return p.status !== 'ready'; });
   render(document.getElementById('posts-latest'), published.length ? published : all, 3);
-  render(document.getElementById('posts-list'), all);
+  render(document.getElementById('posts-list'), published);
 })();
