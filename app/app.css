@@ -151,3 +151,8 @@ body.big .btn{font-size:1.25rem}
 .app-footer a{color:var(--muted);font-size:.86rem;text-decoration:none;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--line)}
 
 .home-logo{display:block;width:min(104px,28%);height:auto;margin:2px auto 14px}
+
+/* كارت تنزيل التطبيق */
+.apk-card{margin:0 0 16px;text-align:center}
+.apk-btn{width:100%}
+.apk-card .hint{margin:10px 0 0}
