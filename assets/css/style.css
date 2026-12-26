@@ -529,6 +529,18 @@ body{padding-bottom:0}
 .empty-note{background:#fff;border:1px dashed rgba(11,43,76,.22);border-radius:16px;padding:22px}
 .empty-note p{margin:0 0 8px;color:var(--navy-soft)}
 
+/* ===== إعلانات الوظائف (التغذية اللي بتتحدث كل ساعة) ===== */
+.jobs-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:6px}
+.job-card{background:#fff;border:1px solid rgba(11,43,76,.09);border-radius:16px;padding:16px 18px;box-shadow:0 8px 20px rgba(11,43,76,.05)}
+.job-card h3{font-size:1rem;margin:0 0 10px;line-height:1.6}
+.job-card h3 a{color:var(--navy);text-decoration:none;border-bottom:2px solid rgba(245,194,66,.55)}
+.job-card h3 a:hover{color:#0B2B4C;border-bottom-color:#F5C242}
+.job-meta{display:flex;flex-wrap:wrap;gap:6px}
+.job-tag{font-family:var(--font-head);font-size:.72rem;padding:3px 9px;border-radius:999px;background:rgba(11,43,76,.08);color:#0B2B4C}
+.job-tag.is-deadline{background:rgba(245,194,66,.28);color:#5a4300}
+.job-tag.is-soon{background:rgba(245,194,66,.6);color:#4a3700}
+.job-tag.is-over{background:rgba(198,40,40,.1);color:#8e1c1c}
+
 /* على الموبايل الزرار العايم مش محتاج: شريط تحت فيه واتساب */
 @media (max-width:760px){.fab{display:none}}
 
