@@ -58,13 +58,11 @@
     if (post.title) body.appendChild(el('h2', null, post.title));
     if (post.text) body.appendChild(el('p', null, post.text));
     if (post.link) {
-      var more = el('a', 'card-link', post.linkText || 'اعرف أكتر');
-      more.href = post.link;
-      if (/^https?:\/\//i.test(post.link)) {
-        more.target = '_blank';
-        more.rel = 'noopener';
-      }
-      body.appendChild(more);
+      var cta = el('a', 'btn btn-gold', post.linkText || 'افتح اللينك');
+      cta.href = post.link;
+      cta.style.marginTop = '14px';
+      cta.style.display = 'inline-block';
+      body.appendChild(cta);
     }
     card.appendChild(body);
     return card;
@@ -205,5 +203,5 @@
   var all = window.POSTS || [];
   var published = all.filter(function (p) { return p.status !== 'ready'; });
   render(document.getElementById('posts-latest'), published.length ? published : all, 3);
-  render(document.getElementById('posts-list'), published);
+  render(document.getElementById('posts-list'), all);
 })();
