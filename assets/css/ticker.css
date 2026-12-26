@@ -1,0 +1,195 @@
+/* ============================================================
+   شريط آخر الجديد — أعلى الصفحة الرئيسية
+   ------------------------------------------------------------
+   الشريط بياخد شكله من متغيّرات ستايل الموقع (style.css)،
+   ومحتواه بيتجمع لوحده من data/posts.js و data/ai.js و
+   data/courses.js وتغذية الوظائف. مش محتاج تلمسه.
+   ============================================================ */
+
+.ticker{
+  --tk-bg:#08203A;
+  background:var(--tk-bg);
+  color:var(--paper);
+  border-bottom:1px solid rgba(245,194,66,.32);
+  font-family:'Noto Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+
+.tk-inner{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  height:40px;
+  padding:0 10px;
+}
+@media(min-width:760px){
+  .tk-inner{height:44px;gap:14px;padding:0 24px}
+}
+
+/* الشيب بتاع العنوان */
+.tk-label{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--gold);
+  color:var(--tk-bg);
+  font-family:'Noto Kufi Arabic','Noto Sans Arabic',sans-serif;
+  font-size:12px;
+  font-weight:700;
+  line-height:1;
+  padding:7px 11px 8px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.tk-label::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--tk-bg);
+  animation:tk-pulse 1.8s ease-in-out infinite;
+}
+@keyframes tk-pulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.35;transform:scale(.75)}
+}
+@media(min-width:760px){
+  .tk-label{font-size:12.5px;padding:8px 13px 9px}
+}
+
+/* منطقة الحركة */
+.tk-viewport{
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden;
+  direction:ltr;              /* الشريط بيبدأ من الشمال وبيتحرك ناحية الشمال، والكلام جوه كل عنصر rtl */
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
+}
+
+.tk-track{
+  display:flex;
+  align-items:center;
+  width:max-content;
+  direction:ltr;              /* الترتيب جوه الشريط من الشمال لليمين، والكلام نفسه rtl */
+  animation:tk-scroll var(--tk-dur,70s) linear infinite;
+  animation-play-state:paused;   /* بيبدأ بعد ما نقيس عرض الشريط بالخط الحقيقي */
+  will-change:transform;
+}
+.ticker.is-live .tk-track{animation-play-state:running}
+.tk-viewport:hover .tk-track,
+.tk-viewport:focus-within .tk-track{animation-play-state:paused}
+
+/* من اليمين للشمال: المحتوى بيتحرك ناحية الشمال */
+@keyframes tk-scroll{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
+
+.tk-item{
+  direction:rtl;
+  unicode-bidi:isolate;
+  display:inline-flex;
+  align-items:baseline;
+  gap:8px;
+  padding:0 4px;
+  font-size:13px;
+  line-height:1.2;
+  color:var(--paper);
+  white-space:nowrap;
+}
+@media(min-width:760px){
+  .tk-item{font-size:13.5px;gap:9px}
+}
+.tk-item .tk-tag{
+  flex:0 0 auto;
+  color:var(--gold);
+  font-size:11px;
+  font-weight:700;
+  font-family:'Noto Kufi Arabic','Noto Sans Arabic',sans-serif;
+}
+@media(min-width:760px){
+  .tk-item .tk-tag{font-size:11.5px}
+}
+.tk-item .tk-text{
+  text-decoration:none;
+  border-bottom:1px solid transparent;
+}
+.tk-item:hover .tk-text,
+.tk-item:focus-visible .tk-text{
+  border-bottom-color:var(--gold);
+}
+.tk-item:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+.tk-dot{
+  flex:0 0 auto;
+  color:var(--gold);
+  opacity:.55;
+  font-size:8px;
+  padding:0 12px;
+  transform:translateY(-1px);
+}
+
+/* أزرار التنقل — بتبان بس لما الحركة تتقفل */
+.tk-nav{
+  display:none;
+  flex:0 0 auto;
+  gap:6px;
+  direction:ltr;              /* زرار «اللي بعده» على الشمال، و«اللي قبله» على اليمين */
+}
+.tk-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:28px;
+  padding:0;
+  border:1px solid rgba(245,194,66,.55);
+  border-radius:8px;
+  background:transparent;
+  color:var(--gold);
+  font-size:15px;
+  line-height:1;
+  cursor:pointer;
+}
+.tk-btn:hover{background:rgba(245,194,66,.14)}
+.tk-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* «تقليل الحركة» في نظام المستخدم: الشريط ثابت وبيتنقل بالزرار */
+.ticker.is-static .tk-viewport{direction:rtl}
+.ticker.is-static .tk-track{
+  direction:rtl;               /* في وضع الثبات الترتيب من اليمين للشمال زي الصفحة */
+  animation:none;
+  transform:none;
+}
+.ticker.is-static .tk-dup{display:none}
+.ticker.is-static .tk-viewport{
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+.ticker.is-static .tk-viewport::-webkit-scrollbar{display:none}
+.ticker.is-static .tk-item{scroll-snap-align:center}
+.ticker.is-static .tk-nav{display:flex}
+
+@media(max-width:520px){
+  .ticker.is-static .tk-inner{gap:6px;padding:0 8px}
+  .ticker.is-static .tk-label{font-size:11px;padding:6px 9px 7px}
+  .ticker.is-static .tk-btn{width:26px;height:26px}
+  .ticker.is-static .tk-nav{gap:4px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .tk-label::before{animation:none}
+  .tk-track{animation:none;transform:none}
+}
+
+@media print{
+  .ticker{display:none}
+}
