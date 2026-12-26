@@ -97,7 +97,8 @@
       if (dl && dl < now) return false;       /* آخر ميعاد عدّى */
       return true;
     }).sort(function (a, b) {
-      return String(b.d || '').localeCompare(String(a.d || ''));
+      var da = parseISO(a.d), db = parseISO(b.d);
+      return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
     });
     jobs.slice(0, MAX_JOBS).forEach(function (it) {
       add({ tag: 'وظيفة شاغرة', text: it.t, href: it.u, external: true, date: it.d });
