@@ -15,6 +15,7 @@
      alt     وصف الصورة لمحركات البحث وللي مش شايف الصورة (اختياري)
      link    لينك زرار تحت المنشور، مثال "https://alzaeem-library.github.io/app/" (اختياري)
      linkText  نص الزرار، افتراضي "افتح اللينك" (اختياري)
+     buttons  أو أكتر من زرار: [{ href, text, style }] و style بيبقى "soft" لزرار أبيض (اختياري)
    ============================================================ */
 
 window.POSTS = [
@@ -24,8 +25,10 @@ window.POSTS = [
     title: "اطلب من المكتبة وانت في مكانك",
     text: "بقى تقدر تطلب من المكتبة من موبايلك من غير ما تيجي.\nاختار خدمتك، وابعت الورق أو اتكلم بصوتك، وتابع طلبك بكود لحد ما تستلمه.",
     image: "assets/img/post-4-app.webp",
-    link: "https://alzaeem-library.github.io/app/",
-    linkText: "افتح الأبلكيشن واطلب",
+    buttons: [
+      { href: "https://alzaeem-library.github.io/app/", text: "افتح الأبلكيشن واطلب" },
+      { href: "https://alzaeem-library.github.io/app/alzaeem-library.apk", text: "نزّل التطبيق", style: "soft" }
+    ],
     alt: "إعلان أبلكيشن مكتبة الزعيم — امسح الكود واطلب من المكتبة"
   },
   {
