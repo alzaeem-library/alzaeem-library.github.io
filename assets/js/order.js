@@ -87,6 +87,57 @@
         { id: 'file', label: 'عندك ملف ضريبة عقارية قبل كده؟', type: 'select', required: true, options: ['عندي ملف', 'مش عندي', 'مش متأكد'] },
         { id: 'notes', label: 'ملاحظات', type: 'textarea', required: false, placeholder: 'أي حاجة تحب تقولها (اختياري)' }
       ]
+    },
+    {
+      slug: 'scan', label: 'المسح الضوئي (سكانر)',
+      fields: [
+        { id: 'doc', label: 'الورق اللي عايز تمسحه', type: 'select', required: true, options: ['أوراق ومستندات', 'صور فوتوغرافية', 'كتب أو مذكرات', 'حاجة تانية'] },
+        { id: 'count', label: 'عدد الورق (تقريبًا)', type: 'number', required: true, placeholder: 'مثال: 30', min: 1 },
+        { id: 'format', label: 'عايز الملف بأي صيغة؟', type: 'select', required: true, options: ['PDF', 'صور JPG', 'PDF وصور مع بعض'] },
+        { id: 'how', label: 'عايز تستلمه إزاي؟', type: 'select', required: true, options: ['على واتساب', 'على فلاشة', 'مطبوع ورقي'] },
+        { id: 'notes', label: 'ملاحظات', type: 'textarea', required: false, placeholder: 'مثال: المسح أبيض وأسود، أو دقة عالية (اختياري)' }
+      ]
+    },
+    {
+      slug: 'projects', label: 'الأبحاث والمشاريع',
+      fields: [
+        { id: 'stage', label: 'المرحلة الدراسية', type: 'select', required: true, options: ['ابتدائي', 'إعدادي', 'ثانوي', 'جامعة'] },
+        { id: 'subject', label: 'المادة والموضوع', type: 'text', required: true, placeholder: 'مثال: علوم — الطاقة المتجددة' },
+        { id: 'pages', label: 'عدد الصفحات المطلوب', type: 'text', required: false, placeholder: 'مثال: ١٠ صفحات (لو محدد)' },
+        { id: 'deadline', label: 'آخر ميعاد للتسليم', type: 'text', required: false, placeholder: 'مثال: الخميس الجاي' },
+        { id: 'format', label: 'عايزه إزاي؟', type: 'select', required: true, options: ['مطبوع ورق', 'ملف Word', 'PDF', 'مطبوع + ملف'] },
+        { id: 'notes', label: 'ملاحظات', type: 'textarea', required: false, placeholder: 'مثال: محتاج فهرس ومصادر (اختياري)' }
+      ]
+    },
+    {
+      slug: 'discs', label: 'نسخ الأسطوانات (CD/DVD)',
+      fields: [
+        { id: 'kind', label: 'نوع الأسطوانة', type: 'select', required: true, options: ['CD', 'DVD', 'نوع تاني أو مش متأكد'] },
+        { id: 'count', label: 'عدد الأسطوانات', type: 'number', required: true, placeholder: 'مثال: 3', min: 1 },
+        { id: 'copies', label: 'عايز كام نسخة من كل واحدة؟', type: 'select', required: true, options: ['نسخة واحدة', '٢', '٣', '٥', 'أكتر من ٥'] },
+        { id: 'label', label: 'نكتب اسم على الأسطوانة؟', type: 'select', required: false, options: ['لأ', 'أيوه — اسم بسيط', 'أيوه — اسم وتاريخ'] },
+        { id: 'notes', label: 'ملاحظات', type: 'textarea', required: false, placeholder: 'أي حاجة تحب تقولها (اختياري)' }
+      ]
+    },
+    {
+      slug: 'drives', label: 'تحميل الفلاشات والهاردات',
+      fields: [
+        { id: 'device', label: 'اللي عايز تحمّل عليه', type: 'select', required: true, options: ['فلاشة', 'هارد ديسك', 'كارت ميموري', 'حاجة تانية'] },
+        { id: 'capacity', label: 'مساحة الفلاشة أو الهارد', type: 'text', required: false, placeholder: 'مثال: ٣٢ جيجا (لو معروف)' },
+        { id: 'what', label: 'عايز تحمّل إيه؟', type: 'textarea', required: true, placeholder: 'مثال: أفلام، برامج، ملفات شغل، صور' },
+        { id: 'sort', label: 'نرتّبهم في فولدرات؟', type: 'select', required: true, options: ['أيوه، رتّبهم', 'لأ، سيبه زي ما هو'] },
+        { id: 'notes', label: 'ملاحظات', type: 'textarea', required: false, placeholder: 'أي حاجة تحب تقولها (اختياري)' }
+      ]
+    },
+    {
+      slug: 'medical', label: 'حجز اللجان الطبية والتأمين الصحي (مجانًا)',
+      fields: [
+        { id: 'kind', label: 'عايز إيه؟', type: 'select', required: true, options: ['حجز لجنة طبية', 'التأمين الصحي', 'مش متأكد — عايز أعرف'] },
+        { id: 'who', label: 'الحجز لك ولا لحد تاني؟', type: 'select', required: true, options: ['ليا أنا', 'لحد من أهلي', 'لحد تاني'] },
+        { id: 'docs', label: 'معاك ورق أو تقرير طبي؟', type: 'select', required: true, options: ['معايا الورق كله', 'معايا بعضه', 'مش معايا حاجة'] },
+        { id: 'when', label: 'محتاجها امتى؟', type: 'text', required: false, placeholder: 'مثال: في أقرب وقت (اختياري)' },
+        { id: 'notes', label: 'ملاحظات', type: 'textarea', required: false, placeholder: 'أي حاجة تحب تقولها (اختياري)' }
+      ]
     }
   ];
 
