@@ -281,8 +281,12 @@
       try { window.open(waLink(orderMessage(order)), '_blank'); } catch (err) {}
     }
 
-    if (photos.length && !order.offline) uploadAll(order, photos).then(openWa, openWa);
-    else openWa();
+    if (photos.length && !order.offline) {
+      // نستنى شوية عشان صف الطلب يتسجل في الشيت قبل ما نربط الصور بيه
+      setTimeout(function () { uploadAll(order, photos).then(openWa, openWa); }, 1800);
+    } else {
+      openWa();
+    }
   }
 
   /* ---------- التتبع ---------- */
@@ -579,7 +583,7 @@
     });
   }
 
-  function uploadPhoto(code, p, n) {
+  function uploadPhoto(order, p, n) {
     return compressImage(p.file, 1400, 0.72).then(function (dataUrl) {
       if (!dataUrl) return null;
       var b64 = String(dataUrl).split(',')[1] || '';
@@ -587,7 +591,12 @@
       return fetch(API, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'photo', code: code, n: n, mime: 'image/jpeg', data: b64 })
+        body: JSON.stringify({
+          action: 'photo',
+          id: order.zid || '',
+          code: order.code || '',
+          n: n, mime: 'image/jpeg', data: b64
+        })
       }).then(function (r) { return r.json(); }).then(function (d) {
         return (d && d.ok && d.url) ? d.url : null;
       }).catch(function () { return null; });
@@ -599,7 +608,7 @@
     function step() {
       if (i >= photos.length) return Promise.resolve();
       var p = photos[i], n = i + 1;
-      return uploadPhoto(order.code, p, n).then(function (url) {
+      return uploadPhoto(order, p, n).then(function (url) {
         if (url) {
           p.uploaded = url;
           order.photoUrls = order.photoUrls || [];
