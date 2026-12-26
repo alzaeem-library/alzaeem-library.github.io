@@ -192,7 +192,20 @@
         var c = document.createElement('article');
         c.className = 'src-card';
         var h3 = document.createElement('h3');
-        h3.textContent = l.title;
+        if (l.url) {
+          var la = document.createElement('a');
+          la.href = l.url;
+          la.textContent = l.title;
+          h3.appendChild(la);
+        } else {
+          h3.textContent = l.title;
+        }
+        if (l.track) {
+          var tb = document.createElement('span');
+          tb.className = 'src-badge';
+          tb.textContent = l.track;
+          h3.appendChild(tb);
+        }
         c.appendChild(h3);
         var p3 = document.createElement('p');
         p3.textContent = l.line;
