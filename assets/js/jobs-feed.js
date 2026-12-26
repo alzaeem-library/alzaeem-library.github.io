@@ -121,7 +121,7 @@
     if (dlOk) {
       var cls = 'job-tag is-deadline';
       var label = 'آخر ميعاد ' + fmtDate(item.e);
-      if (dl !== null && dl < 0) { cls += ' is-over'; label = 'آخر ميعاد كان ' + fmtDate(item.e); }
+      if (dl !== null && dl < 0) { cls += ' is-over'; label = 'انتهى · آخر ميعاد كان ' + fmtDate(item.e); }
       else if (dl !== null && dl <= 7) { cls += ' is-soon'; label = 'آخر ميعاد ' + fmtDate(item.e) + (dl === 0 ? ' — النهاردة' : ' — فاضل ' + arNum(dl) + ' يوم'); }
       meta.appendChild(el('span', { class: cls }, label));
     }
@@ -131,7 +131,14 @@
 
   function render(data) {
     box.innerHTML = '';
-    var items = (data && data.items) || [];
+    var items = ((data && data.items) || []).slice();
+    items.sort(function (a, b) {
+      var ea = daysLeft(a.e), eb = daysLeft(b.e);
+      var oa = (ea !== null && ea < 0) ? 1 : 0, ob = (eb !== null && eb < 0) ? 1 : 0;
+      if (oa !== ob) return oa - ob;
+      var da = parseISO(a.d), db = parseISO(b.d);
+      return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
+    });
     if (!items.length) {
       var note = el('div', { class: 'empty-note' });
       note.appendChild(el('p', null, 'لسه مفيش إعلانات جديدة نزلت من المصدرين النهاردة.'));
