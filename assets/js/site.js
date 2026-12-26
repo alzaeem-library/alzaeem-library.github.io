@@ -57,13 +57,16 @@
     body.appendChild(t);
     if (post.title) body.appendChild(el('h2', null, post.title));
     if (post.text) body.appendChild(el('p', null, post.text));
-    if (post.link) {
-      var cta = el('a', 'btn btn-gold', post.linkText || 'افتح اللينك');
-      cta.href = post.link;
-      cta.style.marginTop = '14px';
+    var btns = post.buttons && post.buttons.length
+      ? post.buttons
+      : (post.link ? [{ href: post.link, text: post.linkText || 'افتح اللينك' }] : []);
+    btns.forEach(function (b, i) {
+      var cta = el('a', 'btn ' + (b.style === 'soft' ? 'btn-soft' : 'btn-gold'), b.text);
+      cta.href = b.href;
+      cta.style.marginTop = i === 0 ? '14px' : '10px';
       cta.style.display = 'inline-block';
       body.appendChild(cta);
-    }
+    });
     card.appendChild(body);
     return card;
   }
