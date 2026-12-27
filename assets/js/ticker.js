@@ -114,6 +114,8 @@
   /* ---------- الدروس ---------- */
   var lessons = ((window.COURSES || {}).lessons || []).filter(function (l) {
     return l && l.title && l.status !== 'soon';
+  }).sort(function (a, b) {
+    return String(b.date || '').localeCompare(String(a.date || ''));
   });
   lessons.slice(0, MAX_LESSONS).forEach(function (l) {
     add({ tag: 'درس جديد', text: l.title, href: l.url || l.href || 'courses.html' });
