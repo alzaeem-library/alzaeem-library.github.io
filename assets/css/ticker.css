@@ -62,7 +62,7 @@
   flex:1 1 auto;
   min-width:0;
   overflow:hidden;
-  direction:ltr;              /* الشريط بيبدأ من الشمال وبيتحرك ناحية الشمال، والكلام جوه كل عنصر rtl */
+  direction:ltr;              /* الشريط بيتحرك من الشمال لليمين، والكلام جوه كل عنصر rtl */
   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
   mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
 }
@@ -80,10 +80,10 @@
 .tk-viewport:hover .tk-track,
 .tk-viewport:focus-within .tk-track{animation-play-state:paused}
 
-/* من اليمين للشمال: المحتوى بيتحرك ناحية الشمال */
+/* من الشمال لليمين: المحتوى بيتحرك ناحية اليمين */
 @keyframes tk-scroll{
-  from{transform:translate3d(0,0,0)}
-  to{transform:translate3d(-50%,0,0)}
+  from{transform:translate3d(-50%,0,0)}
+  to{transform:translate3d(0,0,0)}
 }
 
 .tk-item{

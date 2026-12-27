@@ -610,3 +610,10 @@ body{padding-bottom:0}
 .track-steps li.is-done{background:rgba(245,194,66,.28);border-color:var(--gold-deep);color:var(--navy);font-weight:600}
 .track-steps li.is-now{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
 .track-msg{font-size:.94rem;color:var(--navy-soft);margin:12px 0 0}
+
+
+/* Clickable Google Maps marker beside the shop address */
+.address-map-link{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;margin-inline-start:.35rem;border-radius:50%;background:rgba(245,194,66,.22);color:var(--navy);font-size:1.1rem;line-height:1;text-decoration:none;vertical-align:middle}
+.address-map-link:hover,.address-map-link:focus-visible{background:var(--gold);color:var(--navy)}
+.address-map-link:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
+.site-footer .address-map-link{background:rgba(245,194,66,.16);color:var(--gold)}
