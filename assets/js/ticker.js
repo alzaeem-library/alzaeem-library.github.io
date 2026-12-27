@@ -165,7 +165,7 @@
 
   /* ---------- سرعة الحركة ---------- */
   function speed() {
-    return window.innerWidth < 760 ? 55 : 80;   /* بكسل في الثانية */
+    return window.innerWidth < 760 ? 35 : 50;   /* بكسل في الثانية */
   }
 
   var startedAt = 0;

@@ -1,5 +1,7 @@
 /* عرض المنشورات من ملف data/posts.js — مش محتاج تلمس الصفحات */
 (function () {
+  var ADDRESS_TEXT = "شارع العبارة، جنب مسجد الشيخ حمزة، قرية المتانيا، مركز العياط، محافظة الجيزة";
+  var ADDRESS_MAP_URL = "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%83%D8%AA%D8%A8%D8%A9+%D8%A7%D9%84%D8%B2%D8%B9%D9%8A%D9%85+%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA+%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9&query_place_id=ChIJO4wWVXW5WRQRJ86dEeyZ8Kw";
   var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 
   function fmt(iso) {
@@ -56,7 +58,29 @@
     t.setAttribute('datetime', post.date || '');
     body.appendChild(t);
     if (post.title) body.appendChild(el('h2', null, post.title));
-    if (post.text) body.appendChild(el('p', null, post.text));
+    if (post.text) {
+      var postText = el('p', null, post.text);
+      var textNode = postText.firstChild;
+      var addressAt = textNode && textNode.nodeValue ? textNode.nodeValue.indexOf(ADDRESS_TEXT) : -1;
+      if (addressAt >= 0) {
+        var markerAt = textNode.nodeValue.lastIndexOf('📍', addressAt);
+        var mapLink = el('a', 'address-map-link', '📍');
+        mapLink.href = ADDRESS_MAP_URL;
+        mapLink.target = '_blank';
+        mapLink.rel = 'noopener';
+        mapLink.setAttribute('aria-label', 'افتح موقع المكتبة على خرائط Google Maps');
+        mapLink.title = 'افتح موقع المكتبة على خرائط Google Maps';
+        if (markerAt >= 0 && textNode.nodeValue.slice(markerAt + 1, addressAt).trim() === '') {
+          var markerNode = textNode.splitText(markerAt);
+          markerNode.splitText(1);
+          postText.replaceChild(mapLink, markerNode);
+        } else {
+          var afterAddress = textNode.splitText(addressAt + ADDRESS_TEXT.length);
+          postText.insertBefore(mapLink, afterAddress);
+        }
+      }
+      body.appendChild(postText);
+    }
     var btns = post.buttons && post.buttons.length
       ? post.buttons
       : (post.link ? [{ href: post.link, text: post.linkText || 'افتح اللينك' }] : []);
