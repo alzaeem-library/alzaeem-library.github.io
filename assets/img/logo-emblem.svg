@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Al-Zaeem">
+<circle cx="256" cy="256" r="204" fill="#F5C242"/>
+<g transform="translate(256 180) scale(0.58) translate(-256 -145)"><path d="M126 206V84l65 56 65-80 65 80 65-56v122Z" fill="#0B2B4C" stroke="#0B2B4C" stroke-width="30" stroke-linejoin="round"/></g>
+<g transform="translate(256 320) scale(0.72) translate(-256 -301)"><path d="M256 226c-34-26-84-32-122-20v170c38-12 88-6 122 20Z" fill="#F6F1E7" stroke="#0B2B4C" stroke-width="26" stroke-linejoin="round"/>
+<path d="M256 226c34-26 84-32 122-20v170c-38-12-88-6-122 20Z" fill="#F6F1E7" stroke="#0B2B4C" stroke-width="26" stroke-linejoin="round"/></g>
+</svg>
