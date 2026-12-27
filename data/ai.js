@@ -43,6 +43,12 @@ window.AI = {
     { name: "Microsoft Designer", url: "https://designer.microsoft.com/", price: "freemium",
       line: "تصميم بوستات ودعوات وصور بالذكاء الاصطناعي، بقوالب جاهزة تنفع للطباعة وللشغل." },
     { name: "Photomath", url: "https://photomath.com/", price: "freemium",
-      line: "بتصوّر مسألة الرياضة، وهو يحلّها خطوة خطوة. مفيد لطلبة الإعدادي والثانوي ووليهم." }
+      line: "بتصوّر مسألة الرياضة، وهو يحلّها خطوة خطوة. مفيد لطلبة الإعدادي والثانوي ووليهم." },
+    { name: "Grok", url: "https://grok.com/", price: "freemium",
+      line: "مساعد ذكاء اصطناعي من xAI، بيرد على أسئلتك وبيتابع اللي نزل جديد، وفيه نسخة مجانية." },
+    { name: "Napkin AI", url: "https://www.napkin.ai/", price: "freemium",
+      line: "بيحوّل الكلام المكتوب لرسومات ومخططات جاهزة، مفيد في الأبحاث والبرزنتيشن." },
+    { name: "Google AI Studio", url: "https://aistudio.google.com/", price: "free",
+      line: "منصة جوجل المجانية للتجربة مع Gemini: تسأل، وترفع ملفات وصور، وتجرّب إعدادات الموديل." }
   ]
 };
