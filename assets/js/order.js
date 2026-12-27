@@ -138,6 +138,25 @@
         { id: 'when', label: 'محتاجها امتى؟', type: 'text', required: false, placeholder: 'مثال: في أقرب وقت (اختياري)' },
         { id: 'notes', label: 'ملاحظات', type: 'textarea', required: false, placeholder: 'أي حاجة تحب تقولها (اختياري)' }
       ]
+    },
+    {
+      slug: 'flights', label: 'حجز تذاكر الطيران',
+      fields: [
+        { id: 'destination', label: 'الوجهة', type: 'text', required: true, placeholder: 'البلد أو المدينة' },
+        { id: 'departure', label: 'تاريخ السفر', type: 'date', required: true },
+        { id: 'return', label: 'تاريخ العودة', type: 'date', required: false },
+        { id: 'passengers', label: 'عدد المسافرين', type: 'number', required: true, min: 1, placeholder: 'مثال: ١' },
+        { id: 'notes', label: 'ملاحظات على الرحلة', type: 'textarea', required: false, placeholder: 'أي تفضيلات أو تفاصيل (اختياري)' }
+      ]
+    },
+    {
+      slug: 'travel-permits', label: 'تصاريح السفر',
+      fields: [
+        { id: 'request', label: 'نوع الطلب أو التصريح', type: 'text', required: true, placeholder: 'اكتب نوع التصريح اللي محتاجه' },
+        { id: 'destination', label: 'جهة السفر', type: 'text', required: false, placeholder: 'البلد أو الجهة (اختياري)' },
+        { id: 'travel_date', label: 'تاريخ السفر', type: 'date', required: false },
+        { id: 'notes', label: 'ملاحظات', type: 'textarea', required: false, placeholder: 'أي تفاصيل تحب تقولها (اختياري)' }
+      ]
     }
   ];
 
