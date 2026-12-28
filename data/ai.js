@@ -49,6 +49,12 @@ window.AI = {
     { name: "Napkin AI", url: "https://www.napkin.ai/", price: "freemium",
       line: "بيحوّل الكلام المكتوب لرسومات ومخططات جاهزة، مفيد في الأبحاث والبرزنتيشن." },
     { name: "Google AI Studio", url: "https://aistudio.google.com/", price: "free",
-      line: "منصة جوجل المجانية للتجربة مع Gemini: تسأل، وترفع ملفات وصور، وتجرّب إعدادات الموديل." }
+      line: "منصة جوجل المجانية للتجربة مع Gemini: تسأل، وترفع ملفات وصور، وتجرّب إعدادات الموديل." },
+    { name: "ChatPDF", url: "https://www.chatpdf.com/", price: "freemium",
+      line: "بترفع ملف PDF وتسأله عليه، ويرد عليك من جوه الملف نفسه. مفيد في الأبحاث والكتب الطويلة." },
+    { name: "Wolfram Alpha", url: "https://www.wolframalpha.com/", price: "freemium",
+      line: "بيحل مسائل الرياضة والفيزياء ويعرض خطوات الحل، مفيد لطلبة الإعدادي والثانوي وأولياء الأمور." },
+    { name: "Suno", url: "https://suno.com/", price: "freemium",
+      line: "بيعمل موسيقى وأغاني من وصف بالكلام، تنفع موسيقى للريلز والفيديوهات اللي بتعملها." }
   ]
 };
