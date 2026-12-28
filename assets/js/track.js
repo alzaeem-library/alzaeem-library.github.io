@@ -9,6 +9,21 @@
     'تم': { label: 'خلص وجاهز', step: 3, note: 'طلبك خلص. تعال خده من المكتبة في مواعيد العمل.' }
   };
 
+  // الكلمات اللي المكتبة بتكتبها فعلاً في عمود «حالة الطلب»
+  var ALIASES = {
+    'جديد': ['جديد', 'وصلنا', 'مستلم'],
+    'شغال': ['شغال', 'جاري', 'جارى', 'بيتعمل', 'قيد التنفيذ', 'تحت التنفيذ', 'شغالين عليه'],
+    'تم': ['تم', 'خلصت', 'خلص', 'جاهز', 'اتسلمت', 'استلمت', 'اتنفذ', 'تنفذ', 'اتسليم']
+  };
+
+  function statusKey(raw) {
+    var s = String(raw || '').trim().replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/\s+/g, ' ');
+    for (var k in ALIASES) {
+      if (ALIASES[k].indexOf(s) >= 0) return k;
+    }
+    return null;
+  }
+
   var form = document.getElementById('track-form');
   var input = document.getElementById('track-id');
   var err = document.getElementById('track-err');
@@ -70,7 +85,8 @@
   }
 
   function renderFound(id, raw) {
-    var meta = STATUS[raw];
+    var key = statusKey(raw);
+    var meta = key ? STATUS[key] : null;
     var card = el('div', { class: 'track-card' });
     card.appendChild(el('p', { class: 'track-id' }, id));
     card.appendChild(el('p', { class: 'track-status' }, meta ? meta.label : raw));
