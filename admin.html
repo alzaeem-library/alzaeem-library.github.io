@@ -637,12 +637,14 @@ function loadAll() {
   })).then(function (results) {
     results.forEach(function (r) {
       if (r.path === "services.html") {
-        S.services = { text: r.text, items: parseServices(r.text).items };
+        var svcItems = parseServices(r.text).items;
+        /* خط الأساس = النسخة المنسّقة، عشان «فيه تعديلات» مايطلعش غلط أول ما نفتح */
+        S.services = { text: serializeServices(r.text, svcItems), items: svcItems };
       } else {
         var g = null;
         Object.keys(COLLS).forEach(function (k) { if (COLLS[k].file === r.path) g = COLLS[k].global; });
-        S.originals[r.path] = r.text;
         S.vals[r.path] = parseDataFile(r.text, g);
+        S.originals[r.path] = serializeDataFile(r.text, g, S.vals[r.path]);
       }
     });
   });
