@@ -378,6 +378,7 @@ function ghError(status, msg) {
   if (status === 403) return "التوكن مالوش صلاحية كتابة على الريبو. راجع خطوة الصلاحيات (Contents: Read and write).";
   if (status === 404) return "مش لاقي الريبو أو الملف. اتأكد إن التوكن محدد عليه ريبو " + GH.repo + " بس.";
   if (status === 409) return "حصل تعارض: في حد تاني عدّل نفس الملف. اضغط «تحديث من GitHub» وجرّب تاني.";
+  if (status === 422 && /fast forward/i.test(msg)) return "حد تاني كان بيعدّل الموقع في نفس اللحظة. جرّب تاني بعد ثانية — بياناتك لسه زي ما هي.";
   return "خطأ من GitHub: " + msg;
 }
 
@@ -397,7 +398,12 @@ function api(path, opts) {
     return res.text().then(function (txt) {
       var data = null;
       try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
-      if (!res.ok) throw new Error(ghError(res.status, (data && data.message) || ("HTTP " + res.status)));
+      if (!res.ok) {
+        var rawMsg = (data && data.message) || ("HTTP " + res.status);
+        var err = new Error(ghError(res.status, rawMsg));
+        err.status = res.status; err.raw = rawMsg;
+        throw err;
+      }
       return data;
     });
   });
@@ -463,11 +469,22 @@ function commitFiles(changes, message) {
 }
 
 function doCommit(changes, message) {
-  var all = changes.slice();
-  Object.keys(S.pendingBlobs).forEach(function (p) {
-    all.push({ path: p, base64: S.pendingBlobs[p] });
-  });
-  return commitFiles(all, message).then(function (commit) {
+  var attempt = 0;
+  function run() {
+    attempt++;
+    var all = changes.slice();
+    Object.keys(S.pendingBlobs).forEach(function (p) {
+      all.push({ path: p, base64: S.pendingBlobs[p] });
+    });
+    return commitFiles(all, message).catch(function (e) {
+      var retriable = e && (e.status === 422 || e.status === 409 || /fast forward/i.test(e.raw || ""));
+      if (retriable && attempt < 3) {
+        return new Promise(function (r) { setTimeout(r, 900 * attempt); }).then(run);
+      }
+      throw e;
+    });
+  }
+  return run().then(function (commit) {
     S.pendingBlobs = {};
     S.lastCommit = commit;
     return commit;
