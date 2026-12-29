@@ -751,7 +751,11 @@ function renderCollection(panel, coll) {
   var reload = $("reload");
   if (reload) reload.onclick = refreshFromGithub;
   var extraInput = $("extra-field");
-  if (extraInput) extraInput.oninput = function () { S.vals[coll.file][coll.extra.k] = extraInput.value; };
+  if (extraInput) {
+    extraInput.oninput = function () { S.vals[coll.file][coll.extra.k] = extraInput.value; };
+    /* بعد ما تسيب الحقل، الصفحة بتتحدّث عشان زرار «حفظ ونشر» يظهر */
+    extraInput.onchange = function () { S.vals[coll.file][coll.extra.k] = extraInput.value; render(); };
+  }
 
   panel.querySelectorAll("#items-list button[data-act]").forEach(function (b) {
     b.onclick = function () { onItemAction(coll, b.dataset.act, Number(b.dataset.i)); };
