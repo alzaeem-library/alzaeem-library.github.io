@@ -625,6 +625,7 @@ var TABS = [
   { id: "homeAds", label: "إعلانات الرئيسية", icon: "🖼️" },
   { id: "work", label: "شغلنا", icon: "🧩" },
   { id: "hours", label: "المواعيد والعنوان", icon: "🕔" },
+  { id: "files", label: "ملف مخصص", icon: "🗂️" },
   { id: "history", label: "آخر التعديلات", icon: "🕘" },
   { id: "help", label: "مساعدة", icon: "❓" }
 ];
@@ -672,6 +673,7 @@ function render() {
   var panel = $("panel");
   if (S.tab === "services") return renderServices(panel);
   if (S.tab === "hours") return renderHours(panel);
+  if (S.tab === "files") return renderFiles(panel);
   if (S.tab === "history") return renderHistory(panel);
   if (S.tab === "help") return renderHelp(panel);
   return renderCollection(panel, COLLS[S.tab]);
@@ -1147,6 +1149,67 @@ function renderHours(panel) {
   }).catch(function (e) { $("hours-body").innerHTML = '<p class="msg err">' + escapeHtml(e.message) + "</p>"; });
 }
 
+/* ---------- ملف مخصص (متقدم) ---------- */
+
+var FILES_STATE = { path: "", text: "", original: null, sha: null, loading: false };
+
+function renderFiles(panel) {
+  panel.innerHTML = '<div class="panel-head"><div class="grow"><h2>ملف مخصص (متقدم)</h2>' +
+    '<p>افتح أي ملف نصي في الريبو وعدّله. مفيد للملفات اللي مش في الأقسام اللي فوق.</p></div></div>' +
+    '<div class="banner"><b>خد بالك:</b> التعديل هنا بيحفظ الملف زي ما هو. لو الملف HTML أو JS، أي غلطة ممكن تكسر الصفحة — راجع المعاينة كويس، ولو مش متأكد اسألني الأول.</div>' +
+    '<div class="card pad">' +
+    '<div class="row"><div class="grow"><input id="f-path" class="ltr" type="text" placeholder="data/posts.js أو pages/new.html" value="' + escapeHtml(FILES_STATE.path) + '"></div>' +
+    '<button type="button" class="btn btn-soft" id="f-open">افتح</button></div>' +
+    '<div id="f-editor" style="margin-top:14px"></div></div>';
+  $("f-open").onclick = function () {
+    var p = $("f-path").value.trim().replace(/^\/+/, "");
+    if (!p) { toast("اكتب مسار الملف الأول", "err"); return; }
+    busy(true);
+    getFileText(p).then(function (r) {
+      FILES_STATE = { path: p, text: r.text, original: r.text, sha: r.sha };
+      busy(false);
+      drawFileEditor();
+    }).catch(function (e) {
+      busy(false);
+      if (/مش لاقي/.test(e.message)) {
+        if (!confirm("الملف «" + p + "» مش موجود. تحب تعمله جديد؟")) return;
+        FILES_STATE = { path: p, text: "", original: null, sha: null };
+        drawFileEditor();
+      } else toast(e.message, "err");
+    });
+  };
+  if (FILES_STATE.text !== "" || FILES_STATE.original !== null) drawFileEditor();
+}
+
+function drawFileEditor() {
+  var box = $("f-editor");
+  if (!box) return;
+  box.innerHTML = '<div class="field"><label>محتوى <span class="ltr">' + escapeHtml(FILES_STATE.path) + "</span></label>" +
+    '<textarea id="f-text" rows="18" class="ltr" spellcheck="false" style="font-family:ui-monospace,monospace;font-size:12.5px">' +
+    escapeHtml(FILES_STATE.text) + "</textarea></div>" +
+    '<div class="actions-bar"><span class="save-state" id="f-state">' +
+    (FILES_STATE.original === null ? "ملف جديد" : (FILES_STATE.text === FILES_STATE.original ? "مفيش تغيير" : "فيه تعديلات")) +
+    '</span><span class="grow"></span>' +
+    '<button type="button" class="btn btn-gold" id="f-save">حفظ ونشر</button></div>';
+  var ta = $("f-text");
+  ta.oninput = function () {
+    FILES_STATE.text = ta.value;
+    $("f-state").textContent = FILES_STATE.original === null ? "ملف جديد" :
+      (FILES_STATE.text === FILES_STATE.original ? "مفيش تغيير" : "فيه تعديلات");
+  };
+  $("f-save").onclick = function () {
+    if (FILES_STATE.original !== null && FILES_STATE.text === FILES_STATE.original) { toast("مفيش أي تغيير للحفظ"); return; }
+    busy(true);
+    doCommit([{ path: FILES_STATE.path, text: FILES_STATE.text }], "لوحة التحكم: تعديل " + FILES_STATE.path)
+      .then(function (c) {
+        FILES_STATE.original = FILES_STATE.text;
+        busy(false);
+        drawFileEditor();
+        toast("اتنشر ✓ كوميت " + c.sha.slice(0, 7), "ok");
+      }).catch(function (e) { busy(false); toast(e.message, "err"); });
+  };
+}
+
 /* ---------- آخر التعديلات ---------- */
 
 function renderHistory(panel) {
@@ -1179,6 +1242,7 @@ function renderHelp(panel) {
     "<li><b>عناوين وإعلانات الرئيسية</b> → <kbd>data/home-daily.js</kbd></li>" +
     "<li><b>شغلنا</b> → <kbd>data/work.js</kbd></li>" +
     "<li><b>المواعيد والعنوان</b> → كل صفحات الموقع مرة واحدة</li>" +
+    "<li><b>ملف مخصص</b> → أي ملف نصي تاني في الريبو (متقدم)</li>" +
     "</ul>" +
     '<h3 style="font-size:16px;margin:18px 0 8px">إزاي التوكن بيشتغل؟</h3>' +
     '<p class="small muted">التوكن بيتحفظ في المتصفح ده بس (على الجهاز اللي اخترت «افتكرني» عليه). مفيش توكن مكتوب في الموقع ولا في أي ملف على GitHub. لو مسحت بيانات المتصفح هتحتاج تلصقه تاني.</p>' +
