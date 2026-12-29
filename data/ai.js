@@ -55,6 +55,12 @@ window.AI = {
     { name: "Wolfram Alpha", url: "https://www.wolframalpha.com/", price: "freemium",
       line: "بيحل مسائل الرياضة والفيزياء ويعرض خطوات الحل، مفيد لطلبة الإعدادي والثانوي وأولياء الأمور." },
     { name: "Suno", url: "https://suno.com/", price: "freemium",
-      line: "بيعمل موسيقى وأغاني من وصف بالكلام، تنفع موسيقى للريلز والفيديوهات اللي بتعملها." }
+      line: "بيعمل موسيقى وأغاني من وصف بالكلام، تنفع موسيقى للريلز والفيديوهات اللي بتعملها." },
+    { name: "Grammarly", url: "https://www.grammarly.com/", price: "freemium",
+      line: "بيصحّح الإنجليزي ويحسّن الصياغة، مفيد في السيرة الذاتية والإيميلات والخطابات." },
+    { name: "Consensus", url: "https://consensus.app/", price: "freemium",
+      line: "بيدوّر في الأبحاث العلمية ويرد عليك بخلاصة ومعاها المصادر، مفيد لطلبة الجامعة." },
+    { name: "VEED", url: "https://www.veed.io/", price: "freemium",
+      line: "تحرير فيديو من المتصفح، وفيه ترجمة ونصوص تلقائية، مفيد للريلز والفيديوهات." }
   ]
 };
