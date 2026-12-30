@@ -61,6 +61,12 @@ window.AI = {
     { name: "Consensus", url: "https://consensus.app/", price: "freemium",
       line: "بيدوّر في الأبحاث العلمية ويرد عليك بخلاصة ومعاها المصادر، مفيد لطلبة الجامعة." },
     { name: "VEED", url: "https://www.veed.io/", price: "freemium",
-      line: "تحرير فيديو من المتصفح، وفيه ترجمة ونصوص تلقائية، مفيد للريلز والفيديوهات." }
+      line: "تحرير فيديو من المتصفح، وفيه ترجمة ونصوص تلقائية، مفيد للريلز والفيديوهات." },
+    { name: "Adobe Express", url: "https://www.adobe.com/express/", price: "freemium",
+      line: "تصميم بوستات وقصص وفيديوهات قصيرة من المتصفح، بقوالب جاهزة وأدوات ذكاء اصطناعي." },
+    { name: "Ideogram", url: "https://ideogram.ai/", price: "freemium",
+      line: "بيولّد صور ورسومات من وصف بالكلام، وقوي في كتابة الكلام جوه الصورة بالإنجليزي." },
+    { name: "Descript", url: "https://www.descript.com/", price: "freemium",
+      line: "بيحرّر الفيديو والصوت من النص المكتوب: تعدّل الكلام فيتعدل الفيديو، ومفيد للفيديوهات الطويلة." }
   ]
 };
