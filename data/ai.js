@@ -67,6 +67,12 @@ window.AI = {
     { name: "Ideogram", url: "https://ideogram.ai/", price: "freemium",
       line: "بيولّد صور ورسومات من وصف بالكلام، وقوي في كتابة الكلام جوه الصورة بالإنجليزي." },
     { name: "Descript", url: "https://www.descript.com/", price: "freemium",
-      line: "بيحرّر الفيديو والصوت من النص المكتوب: تعدّل الكلام فيتعدل الفيديو، ومفيد للفيديوهات الطويلة." }
+      line: "بيحرّر الفيديو والصوت من النص المكتوب: تعدّل الكلام فيتعدل الفيديو، ومفيد للفيديوهات الطويلة." },
+    { name: "Qwen Chat", url: "https://chat.qwen.ai/", price: "free",
+      line: "شات مجاني بيجاوب بالعربي، وبيقرا الملفات والصور اللي ترفعها، وردوده سريعة." },
+    { name: "Otter.ai", url: "https://otter.ai/", price: "freemium",
+      line: "بيسجّل المحاضرات والاجتماعات ويكتبها نص مع ملخص ونقاط — الأفضل مع الكلام الإنجليزي." },
+    { name: "Leonardo AI", url: "https://leonardo.ai/", price: "freemium",
+      line: "بيولّد صور ورسومات من وصف بالكلام، وفيه أدوات تعديل ورفع جودة للصور." }
   ]
 };
