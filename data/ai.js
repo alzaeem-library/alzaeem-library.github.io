@@ -73,6 +73,12 @@ window.AI = {
     { name: "Otter.ai", url: "https://otter.ai/", price: "freemium",
       line: "بيسجّل المحاضرات والاجتماعات ويكتبها نص مع ملخص ونقاط — الأفضل مع الكلام الإنجليزي." },
     { name: "Leonardo AI", url: "https://leonardo.ai/", price: "freemium",
-      line: "بيولّد صور ورسومات من وصف بالكلام، وفيه أدوات تعديل ورفع جودة للصور." }
+      line: "بيولّد صور ورسومات من وصف بالكلام، وفيه أدوات تعديل ورفع جودة للصور." },
+    { name: "Bing Image Creator", url: "https://www.bing.com/images/create", price: "free",
+      line: "بيولّد صور من وصف بالكلام، ومجاني بحساب مايكروسوفت." },
+    { name: "Mapify", url: "https://mapify.so/", price: "freemium",
+      line: "بيحوّل ملف أو فيديو أو صفحة لخريطة ذهنية وملخص، مفيد للمراجعة والمذاكرة." },
+    { name: "Runway", url: "https://runwayml.com/", price: "freemium",
+      line: "أدوات فيديو بالذكاء الاصطناعي: توليد فيديو قصير وتعديله، للمحتوى والريلز." }
   ]
 };
