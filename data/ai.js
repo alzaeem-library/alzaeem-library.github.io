@@ -79,6 +79,12 @@ window.AI = {
     { name: "Mapify", url: "https://mapify.so/", price: "freemium",
       line: "بيحوّل ملف أو فيديو أو صفحة لخريطة ذهنية وملخص، مفيد للمراجعة والمذاكرة." },
     { name: "Runway", url: "https://runwayml.com/", price: "freemium",
-      line: "أدوات فيديو بالذكاء الاصطناعي: توليد فيديو قصير وتعديله، للمحتوى والريلز." }
+      line: "أدوات فيديو بالذكاء الاصطناعي: توليد فيديو قصير وتعديله، للمحتوى والريلز." },
+    { name: "HeyGen", url: "https://www.heygen.com/", price: "freemium",
+      line: "بيعمل فيديو بشخصية افتراضية بتتكلم بصوتك، مفيد للفيديوهات التعليمية والإعلانات." },
+    { name: "Quizlet", url: "https://quizlet.com/", price: "freemium",
+      line: "بطاقات مراجعة واختبارات قصيرة للطلبة، وفيه أدوات ذكاء اصطناعي بتلخّص وبتسأل." },
+    { name: "Adobe Firefly", url: "https://firefly.adobe.com/", price: "freemium",
+      line: "توليد وتعديل الصور من وصف بالكلام، من أدوبي، وفيه استخدام مجاني بحدود." }
   ]
 };
